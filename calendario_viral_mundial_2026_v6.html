@@ -1,0 +1,831 @@
+
+<h2 class="sr-only">Calendario viral Mundial 2026 — 47 días: 8 de pre-lanzamiento + 39 de Mundial, con capa de monetización (lead-gen gestión de contenido + afiliados)</h2>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);font-size:14px}
+.w{padding:0 0 2rem}
+
+/* NAV */
+.nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.5rem}
+.nb{padding:6px 13px;font-size:12px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-secondary);cursor:pointer;font-family:var(--font-sans);transition:all .12s;white-space:nowrap}
+.nb:hover{border-color:var(--color-border-primary);color:var(--color-text-primary)}
+.nb.on{background:var(--color-text-primary);color:var(--color-background-primary);border-color:var(--color-text-primary)}
+.tab{display:none}.tab.on{display:block}
+
+/* SECTION LABEL */
+.sl{font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--color-text-tertiary);margin:1.5rem 0 .75rem;display:flex;align-items:center;gap:8px}
+.sl::after{content:'';flex:1;height:0.5px;background:var(--color-border-tertiary)}
+
+/* ACCOUNT ANALYSIS */
+.acct-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:8px;margin-bottom:1rem}
+.ac{border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary);padding:14px;border-top:2px solid transparent}
+.ac.a1{border-top-color:#f0a500}.ac.a2{border-top-color:#e03a3a}.ac.a3{border-top-color:#1a7abf}.ac.a4{border-top-color:#9b59b6}.ac.a5{border-top-color:#27ae60}
+.ac-handle{font-size:15px;font-weight:500;color:var(--color-text-primary);margin-bottom:2px}
+.ac-sub{font-size:10px;color:var(--color-text-tertiary);margin-bottom:10px}
+.ac-row{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:11px}
+.ac-row:last-child{border-bottom:none;padding-bottom:0}
+.ac-lbl{color:var(--color-text-tertiary)}.ac-val{color:var(--color-text-primary);font-weight:500;text-align:right}
+.learn{margin-top:8px;display:grid;gap:4px}
+.learn li{font-size:11px;color:var(--color-text-secondary);line-height:1.5;padding-left:13px;position:relative;list-style:none}
+.learn li::before{content:'→';position:absolute;left:0;color:var(--color-text-tertiary);font-size:10px;top:1px}
+
+/* FORMAT KEY */
+.fk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:8px}
+.fk{border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary);padding:14px}
+.fk-badge{font-size:9px;text-transform:uppercase;letter-spacing:.12em;padding:2px 8px;border-radius:var(--border-radius-md);display:inline-block;margin-bottom:8px}
+.fA{background:#fdf8ec;color:#b07d0f;border:0.5px solid #f0d98a}
+.fB{background:#fdf1f0;color:#d94f3d;border:0.5px solid #f5c5c0}
+.fC{background:#eef6fd;color:#1a7abf;border:0.5px solid #b8d9f5}
+.fD{background:#f3eeff;color:#7c3aed;border:0.5px solid #d4b8ff}
+.fE{background:#eafaf1;color:#1e8449;border:0.5px solid #a9dfbf}
+@media(prefers-color-scheme:dark){
+  .fA{background:#251d08;color:#e6b840;border-color:#4a3a10}
+  .fB{background:#2a1a18;color:#f08070;border-color:#5a2a24}
+  .fC{background:#0e1f30;color:#5aaee8;border-color:#1e4060}
+  .fD{background:#1e1030;color:#c084fc;border-color:#4a2080}
+  .fE{background:#0a1f10;color:#52be80;border-color:#1a5e30}
+}
+.fk h3{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:5px}
+.fk p{font-size:11.5px;color:var(--color-text-secondary);line-height:1.55}
+.fk .meta{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.tag{font-size:10px;padding:2px 7px;border-radius:var(--border-radius-md);background:var(--color-background-secondary);color:var(--color-text-tertiary);border:0.5px solid var(--color-border-tertiary)}
+
+/* CALENDAR */
+.week-nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem}
+.wbtn{padding:5px 11px;font-size:11.5px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-secondary);cursor:pointer;font-family:var(--font-sans);transition:all .12s}
+.wbtn:hover{color:var(--color-text-primary);border-color:var(--color-border-primary)}
+.wbtn.on{background:var(--color-text-primary);color:var(--color-background-primary);border-color:var(--color-text-primary)}
+.week-panel{display:none}.week-panel.on{display:block}
+.wk-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--color-text-tertiary);margin-bottom:1rem}
+
+.day-block{margin-bottom:1.75rem}
+.day-hdr{display:flex;align-items:center;gap:10px;margin-bottom:10px;padding-bottom:8px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.day-num{font-size:26px;font-weight:500;color:var(--color-text-tertiary);min-width:40px;line-height:1}
+.day-num.top{color:#d94f3d}
+.day-date{font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:var(--color-text-tertiary);margin-top:3px}
+.day-meta{display:flex;flex-direction:column;gap:2px}
+.day-title{font-size:12px;font-weight:500;color:var(--color-text-primary)}
+.day-sub{font-size:10px;color:var(--color-text-tertiary)}
+
+.posts-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.posts-grid.pre3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:800px){.posts-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.posts-grid{grid-template-columns:1fr}}
+
+.pcard{border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary);padding:12px;border-top:2px solid transparent}
+.pA{border-top-color:#f0a500}.pB{border-top-color:#d94f3d}.pC{border-top-color:#1a7abf}.pD{border-top-color:#7c3aed}.pE{border-top-color:#27ae60}
+.p-type{font-size:9px;text-transform:uppercase;letter-spacing:.12em;padding:2px 7px;border-radius:var(--border-radius-md);display:inline-block;margin-bottom:8px}
+.p-hook{font-size:12px;font-weight:500;color:var(--color-text-primary);line-height:1.35;margin-bottom:8px}
+.p-fl{font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:var(--color-text-tertiary);margin:7px 0 3px}
+.p-val{font-size:11px;color:var(--color-text-secondary);line-height:1.5}
+.p-cta{font-size:11px;font-weight:500;color:#b07d0f;margin-top:4px}
+@media(prefers-color-scheme:dark){.p-cta{color:#e6b840}}
+.p-live{display:inline-flex;align-items:center;gap:4px;margin-top:7px;font-size:9px;color:#d94f3d;background:#fdf1f0;border:0.5px solid #f5c5c0;border-radius:var(--border-radius-md);padding:2px 7px}
+@media(prefers-color-scheme:dark){.p-live{background:#2a1a18;border-color:#5a2a24;color:#f08070}}
+.p-live-dot{width:5px;height:5px;border-radius:50%;background:currentColor;animation:bk 1.1s infinite;flex-shrink:0}
+.p-copy{display:inline-flex;align-items:center;gap:4px;margin-top:5px;font-size:9px;color:#1e8449;background:#eafaf1;border:0.5px solid #a9dfbf;border-radius:var(--border-radius-md);padding:2px 7px}
+@media(prefers-color-scheme:dark){.p-copy{background:#0a1f10;border-color:#1a5e30;color:#52be80}}
+.p-mon{display:inline-flex;align-items:center;gap:4px;margin-top:5px;font-size:9px;color:#b07d0f;background:#fdf8ec;border:0.5px solid #f0d98a;border-radius:var(--border-radius-md);padding:2px 7px;font-weight:500}
+@media(prefers-color-scheme:dark){.p-mon{background:#251d08;border-color:#4a3a10;color:#e6b840}}
+.pcard.blank{border-style:dashed;background:var(--color-background-secondary);display:flex;flex-direction:column;gap:5px;min-height:130px}
+.blank-mark{font-size:11px;font-weight:600;color:var(--color-text-secondary);margin-top:2px;letter-spacing:.02em}
+.blank-slot{font-size:11px;color:var(--color-text-primary);line-height:1.4}
+.blank-note{font-size:10px;color:var(--color-text-tertiary);margin-top:auto;font-style:italic}
+@keyframes bk{0%,100%{opacity:1}50%{opacity:.2}}
+
+/* COPY / MON SYSTEM */
+.copy-grid{display:grid;gap:10px}
+.copy-card{border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary);padding:15px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}
+.copy-num{width:28px;height:28px;border-radius:50%;background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:var(--color-text-secondary);flex-shrink:0}
+.copy-num.gold{background:#fdf8ec;border-color:#f0d98a;color:#b07d0f}
+@media(prefers-color-scheme:dark){.copy-num.gold{background:#251d08;border-color:#4a3a10;color:#e6b840}}
+.copy-body h3{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px}
+.copy-body p{font-size:12px;color:var(--color-text-secondary);line-height:1.6}
+.copy-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.callout{border-radius:var(--border-radius-lg);border:0.5px solid #f0d98a;background:#fdf8ec;padding:14px 16px;margin:1rem 0;font-size:12.5px;line-height:1.6;color:#7a5600}
+@media(prefers-color-scheme:dark){.callout{background:#251d08;border-color:#4a3a10;color:#e6b840}}
+.callout strong{color:inherit;font-weight:600}
+.rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.rev{border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary);padding:14px;border-left:2px solid transparent}
+.rev.r1{border-left-color:#27ae60}.rev.r2{border-left-color:#f0a500}.rev.r3{border-left-color:#1a7abf}
+.rev-rank{font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:var(--color-text-tertiary);margin-bottom:6px}
+.rev h3{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:5px}
+.rev p{font-size:11.5px;color:var(--color-text-secondary);line-height:1.55}
+.rev .speed{display:inline-block;margin-top:8px;font-size:10px;padding:2px 8px;border-radius:var(--border-radius-md);background:var(--color-background-secondary);color:var(--color-text-tertiary);border:0.5px solid var(--color-border-tertiary)}
+.chk{display:grid;gap:6px;margin-top:.5rem}
+.chk li{font-size:12px;color:var(--color-text-secondary);line-height:1.5;padding-left:22px;position:relative;list-style:none}
+.chk li::before{content:'☐';position:absolute;left:0;color:#b07d0f;font-size:13px;top:-1px}
+@media(prefers-color-scheme:dark){.chk li::before{color:#e6b840}}
+</style>
+
+<div class="w">
+<div class="nav">
+  <button class="nb on" onclick="sw('t1',this)">Las 5 cuentas</button>
+  <button class="nb" onclick="sw('t2',this)">Los 5 posts/día</button>
+  <button class="nb" onclick="sw('t3',this)">Copiar viral diario</button>
+  <button class="nb" onclick="sw('t4',this)">💰 Monetización</button>
+  <button class="nb" onclick="sw('t5',this)">Pre-lanzamiento · 1–8</button>
+  <button class="nb" onclick="sw('t6',this)">Mundial: Grupos I · 9–15</button>
+  <button class="nb" onclick="sw('t7',this)">Mundial: Grupos II · 16–22</button>
+  <button class="nb" onclick="sw('t8',this)">Mundial: Grupos III+R32 · 23–29</button>
+  <button class="nb" onclick="sw('t9',this)">Mundial: Octavos/Cuartos · 30–36</button>
+  <button class="nb" onclick="sw('t10',this)">Mundial: Semis+Final · 37–47</button>
+</div>
+
+<!-- TAB 1: 5 CUENTAS -->
+<div class="tab on" id="t1">
+  <div class="sl">Las 5 cuentas de referencia — qué hace viral a cada una</div>
+  <div class="acct-grid">
+    <div class="ac a1">
+      <div class="ac-handle">@433</div>
+      <div class="ac-sub">77M · The Home of Football</div>
+      <div class="ac-row"><span class="ac-lbl">Formato top</span><span class="ac-val">Foto + texto bold</span></div>
+      <div class="ac-row"><span class="ac-lbl">Cadencia</span><span class="ac-val">10–15/día</span></div>
+      <div class="ac-row"><span class="ac-lbl">Audio</span><span class="ac-val">Drill / hip-hop, sin voz</span></div>
+      <div class="ac-row"><span class="ac-lbl">Duración reel</span><span class="ac-val">7–15 segundos</span></div>
+      <div class="ac-row"><span class="ac-lbl">Engagement</span><span class="ac-val">0.8% (enorme a 77M)</span></div>
+      <ul class="learn">
+        <li>Reutiliza el mismo clip con texto distinto → eficiencia máxima</li>
+        <li>La tipografía ES el diseño. Sin adornos, sin gráficos complejos</li>
+        <li>Foto épica + pregunta directa = 80% de sus posts virales</li>
+        <li>Publica en tiempo real durante partidos → spike de alcance</li>
+      </ul>
+    </div>
+    <div class="ac a2">
+      <div class="ac-handle">@ftbl</div>
+      <div class="ac-sub">7M · Football For The Fans</div>
+      <div class="ac-row"><span class="ac-lbl">Formato top</span><span class="ac-val">UGC + carrusel stats</span></div>
+      <div class="ac-row"><span class="ac-lbl">Cadencia</span><span class="ac-val">5–8/día</span></div>
+      <div class="ac-row"><span class="ac-lbl">Diferenciador</span><span class="ac-val">Contenido fans</span></div>
+      <div class="ac-row"><span class="ac-lbl">Engagement rate</span><span class="ac-val">1.3% (el más alto)</span></div>
+      <div class="ac-row"><span class="ac-lbl">Viral signal</span><span class="ac-val">Repost de jugadores</span></div>
+      <ul class="learn">
+        <li>Tono fan-a-fan, no periodismo → más DMs compartidos</li>
+        <li>Carrusel de stats simples supera a infografía elaborada</li>
+        <li>Menos producción + más autenticidad = más reach orgánico</li>
+        <li>Invita a fans a enviar clips → contenido gratis infinito</li>
+      </ul>
+    </div>
+    <div class="ac a3">
+      <div class="ac-handle">@brfootball</div>
+      <div class="ac-sub">20M+ · Bleacher Report Football</div>
+      <div class="ac-row"><span class="ac-lbl">Formato top</span><span class="ac-val">Meme + highlight clip</span></div>
+      <div class="ac-row"><span class="ac-lbl">Cadencia</span><span class="ac-val">8–12/día</span></div>
+      <div class="ac-row"><span class="ac-lbl">Tono</span><span class="ac-val">Irónico, meme-heavy</span></div>
+      <div class="ac-row"><span class="ac-lbl">Longitud reel</span><span class="ac-val">15–30 segundos</span></div>
+      <div class="ac-row"><span class="ac-lbl">Señal viral</span><span class="ac-val">Shares masivos en stories</span></div>
+      <ul class="learn">
+        <li>Meme format + momento real de partido = combo imbatible</li>
+        <li>Texto superpuesto en el clip, sin voz off → accesible en silencio</li>
+        <li>Reacciones exageradas a lo obvio → comentarios de acuerdo/discrepancia</li>
+        <li>Mezcla highlight + opinión en el mismo post → más tiempo de pantalla</li>
+      </ul>
+    </div>
+    <div class="ac a4">
+      <div class="ac-handle">@goal</div>
+      <div class="ac-sub">50M+ · Goal.com oficial</div>
+      <div class="ac-row"><span class="ac-lbl">Formato top</span><span class="ac-val">Breaking news visual</span></div>
+      <div class="ac-row"><span class="ac-lbl">Cadencia</span><span class="ac-val">12–20/día</span></div>
+      <div class="ac-row"><span class="ac-lbl">Diferenciador</span><span class="ac-val">Velocidad de publicación</span></div>
+      <div class="ac-row"><span class="ac-lbl">Formato stat</span><span class="ac-val">Card gráfica oscura</span></div>
+      <div class="ac-row"><span class="ac-lbl">Señal viral</span><span class="ac-val">Ser el primero en publicar</span></div>
+      <ul class="learn">
+        <li>La noticia en los primeros 10 min tras el evento → ventaja algorítmica</li>
+        <li>Card negra + número grande + nombre de jugador = template viral</li>
+        <li>No narran, solo confirman con datos → credibilidad instantánea</li>
+        <li>Hashtag del torneo en tiempo real → aparece en búsquedas calientes</li>
+      </ul>
+    </div>
+    <div class="ac a5">
+      <div class="ac-handle">@mundofutbol / @futbolargentino</div>
+      <div class="ac-sub">3–8M · Cuentas hispanohablantes top</div>
+      <div class="ac-row"><span class="ac-lbl">Formato top</span><span class="ac-val">Carrusel debate + encuesta</span></div>
+      <div class="ac-row"><span class="ac-lbl">Cadencia</span><span class="ac-val">4–6/día</span></div>
+      <div class="ac-row"><span class="ac-lbl">Tono</span><span class="ac-val">Apasionado, parcial, honesto</span></div>
+      <div class="ac-row"><span class="ac-lbl">Engagement</span><span class="ac-val">2–4% (nicho hispanohablante)</span></div>
+      <div class="ac-row"><span class="ac-lbl">Señal viral</span><span class="ac-val">Comentario polémico + tag</span></div>
+      <ul class="learn">
+        <li>El español apasionado convierte mejor que el inglés neutro para LATAM</li>
+        <li>Encuesta en stories + carrusel = combinación de reach + engagement</li>
+        <li>Las polémicas culturales (VAR, árbitros, estilo) generan más comentarios</li>
+        <li>Referencia a historia latinoamericana del fútbol → comunidad fidelizada</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sl">Lo que el algoritmo de Instagram 2026 recompensa (datos reales)</div>
+  <div class="fk-grid">
+    <div class="fk"><div class="fk-badge fE">Señal #1</div><h3>Shares por DM</h3><p>El share privado (reenviar a un amigo) es la señal más pesada del algoritmo de Reels en 2026. Supera a los likes. Cada post debe tener un ángulo "tengo que mandárselo a alguien".</p></div>
+    <div class="fk"><div class="fk-badge fC">Señal #2</div><h3>Watch time y rewatches</h3><p>Un reel de 10s con 80% de retención supera a uno de 60s con 30% de retención. Reels óptimos: 7–30s. El algoritmo detecta si alguien lo ve dos veces → distribución masiva.</p></div>
+    <div class="fk"><div class="fk-badge fB">Señal #3</div><h3>Guardados en carruseles</h3><p>Los carruseles generan 1.4× más engagement que fotos solas y 1.9× más que videos normales en cuentas medianas. Instagram da segunda oportunidad a carruseles no vistos → doble alcance.</p></div>
+    <div class="fk"><div class="fk-badge fA">Señal #4</div><h3>Velocidad post-publicación</h3><p>El algoritmo muestra el reel al 10–20% de tus seguidores primero. Si ese grupo engancha rápido → Explore masivo. La primera hora es todo. Publicar cuando tu audiencia está activa.</p></div>
+    <div class="fk"><div class="fk-badge fD">Nuevo 2026</div><h3>Trial Reels</h3><p>Instagram permite testear un reel solo con no-seguidores primero. Si funciona, lo publicas. Si no, nadie de tus seguidores lo ve. Úsalo para los posts más arriesgados de cada semana.</p></div>
+    <div class="fk"><div class="fk-badge fE">Contenido original</div><h3>Originalidad premiada</h3><p>El algoritmo 2026 penaliza contenido reciclado o muy similar a otros. Pero "copiar formato" es diferente de "copiar contenido" → copia la estructura, no el contenido exacto.</p></div>
+  </div>
+
+  <div class="callout"><strong>⚠️ Riesgo existencial — derechos de los clips.</strong> Las imágenes de los partidos (highlights, jugadas, retransmisión) son la zona de copyright más vigilada de internet durante un Mundial. FIFA y las cadenas (Telemundo, Fox, etc.) emiten retiradas a escala industrial y una cuenta nueva sin historial es la primera que cae — no es un strike, es un baneo. Por eso los formatos seguros y de alto volumen son los gráficos originales: foto + texto (Post 1), carrusel de stats (Post 3) y meme (Post 4). El clip de retransmisión es la excepción rara, no la norma. Tu voz en off sobre fotos o sobre material propio/libre es transformadora y es tu mejor jugada legal y creativa.</div>
+</div>
+
+<!-- TAB 2: LOS 5 POSTS/DÍA -->
+<div class="tab" id="t2">
+  <div class="sl">Los 5 slots diarios — inspirados en las 5 cuentas de referencia</div>
+  <div class="fk-grid">
+    <div class="fk"><div class="fk-badge fA">Post 1 · Mañana 9am</div><h3>Foto + texto bold (estilo @433)</h3><p>Una imagen impactante (estadio, jugador, momento icónico) con texto bold blanco encima que hace la pregunta del día. Sin voz. Drill o hip-hop instrumental. 7–12 segundos. O tu voz en off narrando — tu lane más defendible.</p><div class="meta"><span class="tag">Canva 5 min</span><span class="tag">Reel o post fijo</span><span class="tag">Reach</span></div></div>
+    <div class="fk"><div class="fk-badge fB">Post 2 · Mañana 11am</div><h3>Copiar viral de referencia</h3><p>Busca cada mañana el post más viral de @433, @ftbl, @brfootball, @goal o @mundofutbol de las últimas 24h. Crea tu versión en español con tu ángulo. Mismo formato, contenido propio. (ver pestaña "Copiar viral").</p><div class="meta"><span class="tag">15–20 min</span><span class="tag">Cualquier formato</span><span class="tag">Trend-riding</span></div></div>
+    <div class="fk"><div class="fk-badge fC">Post 3 · Mediodía 13h</div><h3>Carrusel de stats/datos (estilo @ftbl + @goal)</h3><p>5–8 slides. Slide 1 hook en texto grande. Slides 2–6 un dato por slide sobre el Mundial. Slide final pregunta o encuesta. Fondo oscuro, tipografía blanca, un color de acento. El que más guardados genera.</p><div class="meta"><span class="tag">Canva 15 min</span><span class="tag">Carrusel</span><span class="tag">Guardados</span></div></div>
+    <div class="fk"><div class="fk-badge fD">Post 4 · Tarde 17h</div><h3>Meme / Debate (estilo @brfootball)</h3><p>Split screen, comparación, reacción exagerada a algo del torneo. Texto irónico o provocador. El más fácil de hacer, el más alto en comentarios. Foto o clip de 7–10s con texto encima. No necesita producción.</p><div class="meta"><span class="tag">Canva 5 min</span><span class="tag">Post o reel corto</span><span class="tag">Comentarios</span></div></div>
+    <div class="fk"><div class="fk-badge fE">Post 5 · Noche 21h</div><h3>POV / Cultura / Nostalgia (estilo @mundofutbol)</h3><p>El post más humano del día. En español apasionado. Trending audio. Foto o video de ambiente (bar, calle, estadio). Texto POV o "nadie habla de esto". Publica justo después del partido. El que más follows genera — y donde a veces se cuela el toque de monetización.</p><div class="meta"><span class="tag">CapCut 5 min</span><span class="tag">Reel corto</span><span class="tag">Follows</span></div></div>
+  </div>
+
+  <div class="sl">Qué señal genera cada slot</div>
+  <div class="fk-grid">
+    <div class="fk"><div class="fk-badge fA">Post 1</div><h3>Reach masivo</h3><p>Lleva tu cuenta a nuevas audiencias vía Explore. Optimiza para shares y rewatches. Es el anzuelo.</p></div>
+    <div class="fk"><div class="fk-badge fB">Post 2</div><h3>Trend riding</h3><p>El algoritmo impulsa lo que ya está funcionando. Subirse al viral del día con tu versión española te da distribución extra gratuita.</p></div>
+    <div class="fk"><div class="fk-badge fC">Post 3</div><h3>Guardados</h3><p>El guardado es la señal de calidad más fuerte para cuentas nuevas. Una cuenta con ratio alto de guardados crece más rápido que una con solo likes.</p></div>
+    <div class="fk"><div class="fk-badge fD">Post 4</div><h3>Comentarios y debates</h3><p>El debate mantiene el post activo por más tiempo en el algoritmo. Cada comentario nuevo reactiva la distribución.</p></div>
+    <div class="fk"><div class="fk-badge fE">Post 5</div><h3>Follows y comunidad</h3><p>El contenido humano y cultural convierte viewers en followers. Es el que hace que alguien decida seguirte en lugar de solo ver el post.</p></div>
+  </div>
+</div>
+
+<!-- TAB 3: COPIAR VIRAL DIARIO -->
+<div class="tab" id="t3">
+  <div class="sl">El sistema "copiar viral" — Post 2 de cada día</div>
+  <p style="font-size:13px;color:var(--color-text-secondary);line-height:1.65;margin-bottom:1rem">Cada mañana, antes de publicar el Post 2, dedicas 10 minutos a identificar el contenido más viral de las últimas 24h en las 5 cuentas de referencia. No copias el contenido — copias el formato y lo adaptas a tu ángulo en español. Esto es lo que hacen todas las cuentas grandes entre sí.</p>
+  <div class="copy-grid">
+    <div class="copy-card">
+      <div class="copy-num">1</div>
+      <div class="copy-body">
+        <h3>Abre las 5 cuentas cada mañana (5 min)</h3>
+        <p>@433, @ftbl, @brfootball, @goal, @mundofutbol. Mira el post con más likes/comentarios de las últimas 24h en cada una. Identifica el que más se repite o el que tiene formato claramente replicable. Ese es tu Post 2 del día.</p>
+        <div class="copy-tags"><span class="tag">Diario</span><span class="tag">5 min</span><span class="tag">Sin herramientas extra</span></div>
+      </div>
+    </div>
+    <div class="copy-card">
+      <div class="copy-num">2</div>
+      <div class="copy-body">
+        <h3>Identifica el formato, no el contenido</h3>
+        <p>¿Es una foto con texto bold y pregunta? ¿Un split screen de dos jugadores? ¿Un stat en card oscura? ¿Un meme format con texto irónico? El formato es lo que copies — el contenido lo generas tú con tu ángulo en español para el Mundial.</p>
+        <div class="copy-tags"><span class="tag">Analizar formato</span><span class="tag">No contenido</span></div>
+      </div>
+    </div>
+    <div class="copy-card">
+      <div class="copy-num">3</div>
+      <div class="copy-body">
+        <h3>Adapta con tu ángulo hispanohablante (10 min)</h3>
+        <p>@433 publicó "Who is the best GK at the World Cup?" con foto split de dos porteros → tú publicas la misma pregunta en español, con los porteros más relevantes para tu audiencia latinoamericana/española, con tu tipografía y tu audio. Mismo formato, distinto mundo cultural.</p>
+        <div class="copy-tags"><span class="tag">Canva o CapCut</span><span class="tag">10 min máximo</span><span class="tag">En español</span></div>
+      </div>
+    </div>
+    <div class="copy-card">
+      <div class="copy-num">4</div>
+      <div class="copy-body">
+        <h3>Publica dentro de las 4 horas del original</h3>
+        <p>El algoritmo impulsa los temas trending en tiempo real. Si @433 publicó algo viral a las 8am, tu versión española publicada a las 11am sigue montada en la ola. Si lo publicas 2 días después, la ola ya pasó. La velocidad es parte de la estrategia.</p>
+        <div class="copy-tags"><span class="tag">Timing crítico</span><span class="tag">Máx 4h después</span></div>
+      </div>
+    </div>
+    <div class="copy-card">
+      <div class="copy-num">5</div>
+      <div class="copy-body">
+        <h3>Tipos de viral que funcionan siempre para copiar</h3>
+        <p>Los formatos más replicables son: "Este o este" (split comparación), "Nadie habla de esto" + stat, el tier list rápido, la pregunta directa con foto de impacto, el "¿Quién es mejor?" con dos nombres, y el stat negativo sobre un favorito ("X lleva Y partidos sin marcar"). Cualquiera de estos en 5 minutos en Canva.</p>
+        <div class="copy-tags"><span class="tag">Split screen</span><span class="tag">Tier list</span><span class="tag">Stat negativo</span><span class="tag">Pregunta directa</span></div>
+      </div>
+    </div>
+    <div class="copy-card">
+      <div class="copy-num">6</div>
+      <div class="copy-body">
+        <h3>Trial Reels para posts arriesgados</h3>
+        <p>Si el Post 2 del día es muy polémico o muy diferente a tu estilo habitual, usa la función "Trial Reels" de Instagram: lo muestra primero solo a no-seguidores. Si funciona → lo publicas para todos. Si no → nadie de tus seguidores lo ve. Sin riesgo de dañar tu engagement rate.</p>
+        <div class="copy-tags"><span class="tag">Trial Reels</span><span class="tag">Función nativa Instagram</span><span class="tag">Sin riesgo</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sl">Mapa de qué cuenta copiar según el tipo de contenido del día</div>
+  <div class="fk-grid">
+    <div class="fk"><div class="fk-badge fA">Debate / opinión</div><h3>Copia de @brfootball</h3><p>BR Football es el rey del meme deportivo y la opinión provocadora. Si tu Post 4 del día es un debate, mira primero qué está haciendo ellos.</p></div>
+    <div class="fk"><div class="fk-badge fB">Stats / datos</div><h3>Copia de @goal o @ftbl</h3><p>@goal es el más rápido con datos. @ftbl convierte mejor los datos en carruseles guardables. Para Post 3 mira siempre estas dos primero.</p></div>
+    <div class="fk"><div class="fk-badge fC">Foto épica / viral rápido</div><h3>Copia de @433</h3><p>El maestro de la foto + texto. Para Post 1 del día mira su feed primero. Si hay algo viral de las últimas 6h, ahí está tu inspiración de formato.</p></div>
+    <div class="fk"><div class="fk-badge fD">Cultura / fans</div><h3>Copia de @mundofutbol o @ftbl</h3><p>Para Post 5 de noche, el contenido de cultura hispanohablante o de reacción de fans. Más emocional, más compartible en stories privados.</p></div>
+    <div class="fk"><div class="fk-badge fE">Reactivo / en tiempo real</div><h3>Mira todos + publica primero</h3><p>Cuando hay un gol o una noticia del torneo, el Post 2 ese día ES la noticia. Mira los 5 para el formato pero sé el primero en publicar en español.</p></div>
+  </div>
+</div>
+
+<!-- TAB 4: MONETIZACIÓN -->
+<div class="tab" id="t4">
+  <div class="sl">La meta real: la página es tu portfolio que vende tu servicio de gestión de contenido</div>
+  <div class="callout"><strong>La cuenta tonta dice: "crezco seguidores y pongo un link de afiliado".</strong> La cuenta lista entiende la matemática: un afiliado en una cuenta nueva durante 6 semanas saca quizá unos cientos de euros. <strong>UN solo cliente de gestión de contenido a 500–1.500 €/mes (fijo, recurrente) vale más que todo el afiliado junto</strong> — y esta página de fútbol es la mejor prueba de habilidad que puedes enseñar a una marca. "Crecí esto de 0 a X en 6 semanas durante el Mundial, mira el contenido que hice" ES el pitch de venta. Se escribe solo.</div>
+
+  <div class="sl">Las 3 vías, ordenadas por dinero real</div>
+  <div class="rev-grid">
+    <div class="rev r1">
+      <div class="rev-rank">El premio</div>
+      <h3>Lead-gen para gestión de contenido</h3>
+      <p>La página demuestra que sabes captar atención, entender el algoritmo y hacer crecer una marca con contenido. Eso ES el servicio: <strong>llevar reels, carruseles y crecimiento de una marca por un fijo mensual</strong>. No es vender UGC suelto (videos a cámara para sus ads) — es gestión/creación de contenido, y la página lo demuestra sola. Bio con "trabaja conmigo", DMs abiertos, posts que enseñan tu proceso.</p>
+      <span class="speed">Mayor ticket · cierra el mes</span>
+    </div>
+    <div class="rev r2">
+      <div class="rev-rank">El backfill pasivo</div>
+      <h3>Afiliados (NO apuestas)</h3>
+      <p>Camisetas y merch (Fanatics, Kitbag, Amazon), streaming, equipación. Links en el hub de bio desde el Día 1. Ingreso pasivo que corre solo en segundo plano. <strong>Las apuestas quedan fuera.</strong></p>
+      <span class="speed">Instantáneo · ticket bajo</span>
+    </div>
+    <div class="rev r3">
+      <div class="rev-rank">La puerta de entrada</div>
+      <h3>UGC + producto de entrada</h3>
+      <p>UGC suelto como producto de entrada ("pruébame con 3 videos"), una "porra del Mundial" o un pack de plantillas. La puerta barata que luego sube al fijo mensual. Opcional, no es la prioridad.</p>
+      <span class="speed">Ticket bajo · escalón al fijo</span>
+    </div>
+  </div>
+
+  <div class="sl">El hub de bio — montar antes del Día 1</div>
+  <div class="copy-grid">
+    <div class="copy-card">
+      <div class="copy-num gold">1</div>
+      <div class="copy-body">
+        <h3>Crea el link-in-bio (Beacons o Stan.store, gratis)</h3>
+        <p>Un solo enlace en la bio de ambas cuentas. Tres bloques: (1) "🎽 La camiseta del Mundial" → afiliado, (2) "📩 ¿Eres marca? Trabaja conmigo" → formulario o DM, (3) "⚽ Mi predicción del campeón" → engagement que captura seguidores nuevos.</p>
+        <div class="copy-tags"><span class="tag">Gratis</span><span class="tag">Ambas plataformas</span><span class="tag">Vivo Día 1</span></div>
+      </div>
+    </div>
+    <div class="copy-card">
+      <div class="copy-num gold">2</div>
+      <div class="copy-body">
+        <h3>Bio que vende sin gritar</h3>
+        <p>Ejemplo: "El Mundial 2026, en español, partido a partido ⚽ | Creo y gestiono contenido para marcas que quieren crecer 👇". La segunda línea es la que convierte. Está siempre, no molesta a nadie, y la lee toda marca que aterrice en tu perfil.</p>
+        <div class="copy-tags"><span class="tag">Posicionamiento</span><span class="tag">Siempre activo</span></div>
+      </div>
+    </div>
+    <div class="copy-card">
+      <div class="copy-num gold">3</div>
+      <div class="copy-body">
+        <h3>El beat de soft-sell (≈2×/semana)</h3>
+        <p>Cada semana, 1–2 posts que enseñan el proceso: "así hice este carrusel en 5 min", "gestiono el contenido de marcas, escríbeme". Empieza suave en el pre-lanzamiento y sube en las semanas 3–6, cuando ya tienes audiencia que pitchear. Están marcados con 💰 en el calendario.</p>
+        <div class="copy-tags"><span class="tag">Behind the scenes</span><span class="tag">Ramping semanas 3–6</span></div>
+      </div>
+    </div>
+    <div class="copy-card">
+      <div class="copy-num gold">4</div>
+      <div class="copy-body">
+        <h3>El hito = prueba social</h3>
+        <p>Cada vez que cruces un número (1k, 5k, 10k seguidores, o un reel que pase de X views), haz captura. Eso es tu material de venta: "monté esta cuenta de cero y en N días hizo esto". Guárdalo en una carpeta "portfolio" para enseñar a marcas y para tu objetivo #1.</p>
+        <div class="copy-tags"><span class="tag">Screenshots</span><span class="tag">Carpeta portfolio</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sl">Checklist antes del 11 de junio</div>
+  <ul class="chk">
+    <li>Nombre y bio definidos en TikTok e Instagram (mismo handle si es posible)</li>
+    <li>Hub de bio creado (Beacons/Stan) con los 3 bloques vivos</li>
+    <li>Cuenta de afiliados de camisetas/merch dada de alta + links generados</li>
+    <li>Carpeta "portfolio" creada para guardar capturas de hitos</li>
+    <li>10–15 posts de pre-lanzamiento producidos y listos (Días 1–8)</li>
+    <li>Plantillas de Canva guardadas: card oscura de stat, carrusel base, formato meme</li>
+  </ul>
+</div>
+
+<!-- TABS 5-10: CALENDARIOS -->
+<div class="tab" id="t5"><div id="cal1"></div></div>
+<div class="tab" id="t6"><div id="cal2"></div></div>
+<div class="tab" id="t7"><div id="cal3"></div></div>
+<div class="tab" id="t8"><div id="cal4"></div></div>
+<div class="tab" id="t9"><div id="cal5"></div></div>
+<div class="tab" id="t10"><div id="cal6"></div></div>
+
+</div>
+
+<script>
+function sw(id,btn){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  btn.classList.add('on');
+  const map={'t5':'cal1','t6':'cal2','t7':'cal3','t8':'cal4','t9':'cal5','t10':'cal6'};
+  if(map[id]&&!document.getElementById(map[id]).dataset.built){
+    buildCal(map[id]);
+    document.getElementById(map[id]).dataset.built='1';
+  }
+}
+
+// Day 1 = 3 June. Helper maps day number -> date label.
+const DATES = {}; (function(){
+  const start = new Date(2026,5,3); // June 3 2026
+  const dd=['DOM','LUN','MAR','MIÉ','JUE','VIE','SÁB'];
+  const mm=['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
+  for(let i=1;i<=47;i++){const d=new Date(start);d.setDate(start.getDate()+(i-1));DATES[i]=dd[d.getDay()]+' '+d.getDate()+' '+mm[d.getMonth()];}
+})();
+
+const DAYS = [
+  // ====== PRE-LANZAMIENTO · DÍAS 1–8 (3–10 jun) · 3 posts/día · mismo contenido en IG + TikTok ======
+  {d:1,iso:'2026-06-03',pre:true,theme:'Lanzamiento de cuenta — define la voz',top:true,posts:[
+    {t:'A',fmt:'Manifiesto en foto+texto',hook:'Faltan 8 días para el Mundial. Esta cuenta lo va a vivir partido a partido, en español, sin filtros.',src:'@433 style',cap:'Foto épica de estadio + texto bold. Tu declaración de intenciones. El post que define el tono.',cta:'🔔 Sígueme y no te pierdas un solo partido.',tool:'Canva 8min',live:false,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'POV cuenta atrás',hook:'POV: faltan 8 días para el Mundial y tu cuerpo ya está en otra frecuencia.',src:'@mundofutbol style',cap:'Trending audio + texto POV. Cero producción. El post que da follows. Bio ya con "trabaja conmigo".',cta:'😂 Etiqueta al que ya está peor que tú.',tool:'CapCut 5min',live:false,copy:false,mon:true}
+  ]},
+  {d:2,iso:'2026-06-04',pre:true,theme:'El grupo de la muerte — primer debate',top:false,posts:[
+    {t:'A',fmt:'Hot take foto+texto',hook:'El grupo de la muerte del Mundial 2026 es este. Y no, no es discutible.',src:'@brfootball style',cap:'Foto de los 4 escudos del grupo + texto provocador. Diseñado para que comenten discrepando.',cta:'😤 ¿De acuerdo o ese grupo es otro?',tool:'Canva 5min',live:false,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'Meme relacionable',hook:'Explicándole a mi pareja por qué voy a desaparecer del 11 de junio al 19 de julio.',src:'@mundofutbol style',cap:'Foto de reacción + texto. Universal. Máximo share por DM a la pareja/amigos.',cta:'🔁 Mándaselo a quien tiene que entenderlo.',tool:'CapCut 5min',live:false,copy:false,mon:false}
+  ]},
+  {d:3,iso:'2026-06-05',pre:true,theme:'La sorpresa que nadie nombra',top:false,posts:[
+    {t:'A',fmt:'Foto+texto intriga',hook:'El jugador que va a ser LA sorpresa del Mundial 2026 todavía no lo está nombrando nadie.',src:'@433 style',cap:'Foto del jugador (silueta o genérica libre) + texto. Genera "¿quién es?" en comentarios.',cta:'👀 Comenta tu candidato a revelación.',tool:'Canva 5min',live:false,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'Meme favoritos',hook:'La selección favorita en el papel vs la misma selección en el minuto 70 del primer partido.',src:'@brfootball style',cap:'Antes/después. Dos fotos de afición. Ironía sin explicación.',cta:'😂 ¿Qué favorito va a decepcionar primero?',tool:'Canva 5min',live:false,copy:false,mon:false}
+  ]},
+  {d:4,iso:'2026-06-06',pre:true,theme:'España puede ganarlo — el ancla local',top:false,posts:[
+    {t:'A',fmt:'Tesis con datos',hook:'España puede ganar este Mundial. Y te lo voy a explicar sin pasión, solo con datos.',src:'@goal style',cap:'Card oscura con 3 datos a favor. Serio, creíble. El post que te posiciona como analista.',cta:'💬 ¿Te convence o me estoy flipando?',tool:'Canva 8min',live:false,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'POV ritual',hook:'POV: viendo el sorteo del grupo por décima vez para autoconvencerte de que pasáis.',src:'@mundofutbol style',cap:'Trending audio + foto de pantalla con el sorteo. Texto POV. Muy relatable.',cta:'🙏 Comenta tu nivel de fe del 1 al 10.',tool:'CapCut 5min',live:false,copy:false,mon:false}
+  ]},
+  {d:5,iso:'2026-06-07',pre:true,theme:'Cultura ligera — camisetas y sedes',top:false,posts:[
+    {t:'A',fmt:'Split kits',hook:'La camiseta más bonita del Mundial 2026 ya tiene ganadora. El debate empieza aquí.',src:'@433 style',cap:'Split o grid de camisetas. Visual puro. El post más compartible de la semana.',cta:'👕 ¿Cuál es la mejor? Comenta el país.',tool:'Canva 5min',live:false,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'Meme defensa',hook:'Cuando alguien dice que el fútbol de selecciones es aburrido comparado con el de clubes.',src:'@brfootball style',cap:'Reacción exagerada + texto. Debate clásico que siempre genera comentarios.',cta:'😤 ¿Selecciones o clubes? Define tu bando.',tool:'Canva 5min',live:false,copy:false,mon:false}
+  ]},
+  {d:6,iso:'2026-06-08',pre:true,theme:'⭐ La predicción del campeón — anzuelo de retorno',top:true,posts:[
+    {t:'A',fmt:'Predicción con accountability',hook:'Mi predicción del campeón del Mundial 2026. Apúntalo. Volvemos a este post el 19 de julio.',src:'@433 style',cap:'Foto + texto con tu campeón. El "accountability hook": prometes volver → la gente vuelve.',cta:'📌 Comenta tu campeón. Nos vemos en la final.',tool:'Canva 8min',live:false,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'POV cuerpo',hook:'Faltan 3 días para el Mundial. El cuerpo ya lo sabe. La cabeza, también.',src:'@mundofutbol style',cap:'Trending audio + texto épico. La cuenta atrás emocional. Da follows.',cta:'🔥 Reacciona con un emoji según tu nivel de hype.',tool:'CapCut 5min',live:false,copy:false,mon:false}
+  ]},
+  {d:7,iso:'2026-06-09',pre:true,theme:'Utilidad — guía de la primera semana',top:false,posts:[
+    {t:'A',fmt:'Foto+texto útil',hook:'El primer partido del Mundial es el 11 de junio. Esto es exactamente lo que tienes que saber.',src:'@goal style',cap:'Card con la inauguración + horario. Útil = guardable = compartible.',cta:'💾 Guarda para no perderte el pitido inicial.',tool:'Canva 5min',live:false,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'Meme vacaciones',hook:'Pidiendo vacaciones en el trabajo del 11 de junio al 19 de julio sin que parezca lo que es.',src:'@brfootball style',cap:'Meme universal del trabajador-aficionado. Share masivo entre compañeros.',cta:'🔁 Mándaselo a tu compañero de oficina.',tool:'Canva 5min',live:false,copy:false,mon:false}
+  ]},
+  {d:8,iso:'2026-06-10',pre:true,theme:'⭐ Víspera — máximo hype + soft-sell',top:true,posts:[
+    {t:'A',fmt:'Foto+texto víspera',hook:'Mañana empieza. Última predicción antes del pitido inicial del Mundial 2026.',src:'@433 style',cap:'Foto de estadio listo + texto. La víspera. Energía de Nochebuena futbolera.',cta:'⚽ Comenta el marcador del primer partido.',tool:'Canva 8min',live:false,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'POV nochebuena',hook:'La noche antes de un Mundial es la Nochebuena de los que de verdad lo entendemos.',src:'@mundofutbol style',cap:'Trending audio emotivo + foto ambiente. El último empujón de follows antes del torneo.',cta:'🔔 Mañana arrancamos. Activa notificaciones.',tool:'CapCut 5min',live:false,copy:false,mon:false}
+  ]},
+
+  // ====== MUNDIAL · FASE DE GRUPOS I · DÍAS 9–15 (11–17 jun) · 5 posts/día ======
+  {d:9,iso:'2026-06-11',theme:'⭐ INAUGURACIÓN — arranca el Mundial',top:true,posts:[
+    {t:'A',fmt:'Foto+texto bold',hook:'Empezó. El Mundial 2026 ya es real y el primer partido lo confirma.',src:'@433 style',cap:'Foto de la inauguración + texto bold. Publica en caliente, en cuanto pite el árbitro.',cta:'⚽ ¿Qué te ha parecido el arranque?',tool:'Canva 5min',live:true,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'POV arranque',hook:'POV: llevas 4 años esperando este día y por fin ha llegado.',src:'@mundofutbol style',cap:'Trending audio + foto de bar/pantalla. La emoción del día 1. Máximo follows.',cta:'🔥 ¿Dónde estás viendo el arranque?',tool:'CapCut 5min',live:true,copy:false,mon:true}
+  ]},
+  {d:10,iso:'2026-06-12',theme:'Primeros debuts de selecciones',top:false,posts:[
+    {t:'A',fmt:'Foto+texto bold',hook:'Este debut ya ha dejado la primera gran duda del Mundial.',src:'@goal style',cap:'Card con el dato del partido del día. Reactivo. En caliente.',cta:'💬 ¿Qué selección te ha decepcionado ya?',tool:'Canva 5min',live:true,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'POV celebración',hook:'La diferencia entre cómo celebra un gol México, Argentina y España.',src:'@ftbl style',cap:'Collage de 3 celebraciones. Audio festivo trending.',cta:'📍 ¿De dónde eres y cómo celebras?',tool:'CapCut 8min',live:false,copy:false,mon:false}
+  ]},
+  {d:11,iso:'2026-06-13',theme:'Se asienta el torneo',top:false,posts:[
+    {t:'A',fmt:'Stat card oscura',hook:'Este número del Mundial ya es histórico y llevamos 3 días.',src:'@goal style',cap:'Card negra con el stat más impactante hasta ahora. Bold, sin adornos.',cta:'🔥 Guarda esto.',tool:'Canva 5min',live:true,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'Soft-sell proceso',hook:'Así hago uno de estos carruseles en 5 minutos. (Y sí, lo hago para marcas.)',src:'@ftbl style',cap:'Screen recording rápido de tu proceso en Canva. Posiciona tu servicio sin vender duro.',cta:'📩 ¿Marca que quiere esto? Link en bio.',tool:'CapCut 8min',live:false,copy:false,mon:true}
+  ]},
+  {d:12,iso:'2026-06-14',theme:'Segunda jornada de grupos',top:false,posts:[
+    {t:'A',fmt:'Foto+texto bold',hook:'El error que va a costar una eliminación y casi nadie lo está señalando.',src:'@433 style',cap:'Foto/frame + texto de análisis. Lo que los medios no ven.',cta:'💬 ¿Qué selección está jugando con fuego?',tool:'Canva 5min',live:true,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'Nostalgia',hook:'El sonido de la vuvuzela todavía me da escalofríos. 2010 fue otra cosa.',src:'@mundofutbol style',cap:'Foto retro + audio trending. Filtro VHS. Nostalgia que comparte generaciones.',cta:'👇 ¿Cuál fue tu primer Mundial?',tool:'CapCut 8min',live:false,copy:false,mon:false}
+  ]},
+  {d:13,iso:'2026-06-15',theme:'⭐ DEBUT DE ESPAÑA (vs Cabo Verde)',top:true,posts:[
+    {t:'A',fmt:'Foto+texto bold',hook:'Hoy debuta España. Esto es lo que tiene que pasar para creérnoslo de verdad.',src:'@433 style',cap:'Foto de la selección + texto. Publica por la mañana, antes del partido. Máxima carga emocional local.',cta:'🇪🇸 Comenta tu marcador para el debut.',tool:'Canva 8min',live:true,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'POV bar España',hook:'POV: viendo el debut de España en un bar y el silencio tras el primer susto.',src:'@mundofutbol style',cap:'Trending audio de tensión + foto de bar. El reel emocional del día. Follows + shares.',cta:'📍 ¿Dónde viste el debut?',tool:'CapCut 5min',live:true,copy:false,mon:true}
+  ]},
+  {d:14,iso:'2026-06-16',theme:'Resaca del debut + más grupos',top:false,posts:[
+    {t:'A',fmt:'Foto+texto bold',hook:'Lo que el debut de España nos enseñó y todavía nadie está diciendo.',src:'@goal style',cap:'Card con tu lectura post-debut. Análisis en frío al día siguiente.',cta:'💬 ¿Optimista o preocupado tras el debut?',tool:'Canva 5min',live:true,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'POV ritual',hook:'El ritual previo al partido de tu selección que no tiene lógica pero nunca dejarás de hacer.',src:'@mundofutbol style',cap:'Texto sobre foto de fan. Trending audio. POV relatable.',cta:'🙏 Comenta tu ritual más irracional.',tool:'CapCut 5min',live:false,copy:false,mon:false}
+  ]},
+  {d:15,iso:'2026-06-17',theme:'Cierre semana 1 del torneo',top:false,posts:[
+    {t:'A',fmt:'Stat impactante',hook:'La selección que más corre en este Mundial no es la que más gana. Los datos lo prueban.',src:'@goal style',cap:'Card negra, número grande, dato contraintuitivo.',cta:'💬 ¿Qué selección corre mucho y rinde poco?',tool:'Canva 5min',live:true,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'Soft-sell hito',hook:'Una semana de Mundial, X seguidores. Esto es lo que pasa cuando publicas con sistema.',src:'@mundofutbol style',cap:'Captura de tu crecimiento + texto. Prueba social. Posiciona tu servicio de gestión de contenido.',cta:'📩 ¿Quieres esto para tu marca? Bio.',tool:'CapCut 8min',live:false,copy:false,mon:true}
+  ]},
+
+  // ====== MUNDIAL · FASE DE GRUPOS II · DÍAS 16–22 (18–24 jun) ======
+  {d:16,iso:'2026-06-18',theme:'Segunda jornada completa de grupos',top:false,posts:[
+    {t:'A',fmt:'Foto+texto bold',hook:'Esta selección ya está casi eliminada y todavía le quedan dos partidos.',src:'@433 style',cap:'Foto + texto. Polémico, reactivo a la segunda jornada.',cta:'💬 ¿La das por muerta o resucita?',tool:'Canva 5min',live:true,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'POV partido en bar',hook:'POV: eres el único neutral en un bar lleno de hinchas rivales.',src:'@mundofutbol style',cap:'Trending audio de tensión + foto de bar lleno.',cta:'😂 ¿Tu situación más incómoda viendo un Mundial?',tool:'CapCut 5min',live:false,copy:false,mon:false}
+  ]},
+  {d:17,iso:'2026-06-19',theme:'Partidos decisivos de grupo',top:false,posts:[
+    {t:'A',fmt:'Stat card oscura',hook:'El dato que explica por qué este favorito está sufriendo más de lo previsto.',src:'@goal style',cap:'Card negra con el stat que lo explica. Credibilidad de analista.',cta:'💬 ¿Se recupera a tiempo?',tool:'Canva 5min',live:true,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'Reacción post partido',hook:'Lo que nadie va a decir del partido de hoy pero es lo más importante.',src:'@mundofutbol style',cap:'Tu observación honesta. Sin producción. Texto directo a cámara o sobre foto.',cta:'💬 ¿Lo viste? ¿De acuerdo?',tool:'InShot 5min',live:true,copy:false,mon:false}
+  ]},
+  {d:18,iso:'2026-06-20',theme:'Tensión por la clasificación',top:false,posts:[
+    {t:'A',fmt:'Foto+texto bold',hook:'Esta es la selección sorpresa que ya nadie quiere cruzarse en octavos.',src:'@433 style',cap:'Foto + texto. Reactivo a la cenicienta del torneo.',cta:'💬 ¿Hasta dónde llega la sorpresa?',tool:'Canva 5min',live:true,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'Soft-sell proceso',hook:'Cómo edito una reacción de partido en 4 minutos. Esto mismo lo hago para marcas.',src:'@ftbl style',cap:'Screen recording de tu flujo en CapCut. Posicionamiento de servicio.',cta:'📩 ¿Tu marca quiere esto? Link en bio.',tool:'CapCut 8min',live:false,copy:false,mon:true}
+  ]},
+  {d:19,iso:'2026-06-21',theme:'⭐ ESPAÑA vs ARABIA SAUDÍ (2ª jornada)',top:true,posts:[
+    {t:'A',fmt:'Foto+texto bold',hook:'España se juega mucho más de lo que parece hoy. Te explico por qué.',src:'@433 style',cap:'Foto + texto, por la mañana. Contexto del partido clave. Carga local.',cta:'🇪🇸 ¿Gana cómoda o sufre?',tool:'Canva 8min',live:true,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'POV España',hook:'POV: España marca y el bar entero se viene abajo. Otra vez en casa.',src:'@mundofutbol style',cap:'Trending audio de euforia + foto de bar. El reel del día.',cta:'📍 ¿Dónde lo celebraste?',tool:'CapCut 5min',live:true,copy:false,mon:true}
+  ]},
+  {d:20,iso:'2026-06-22',theme:'Penúltima jornada de grupos',top:false,posts:[
+    {t:'A',fmt:'Stat card oscura',hook:'Solo 3 selecciones tienen ya su billete a octavos. El resto, a sufrir.',src:'@goal style',cap:'Card con las clasificadas confirmadas. Reactivo.',cta:'💬 ¿Quién cae en la última jornada?',tool:'Canva 5min',live:true,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'POV cultura',hook:'La diferencia entre ver un Mundial con 15 años y verlo ahora. Duele un poco.',src:'@mundofutbol style',cap:'Reflexión emotiva + audio trending. Conecta generaciones.',cta:'💬 ¿Cuántos Mundiales llevas?',tool:'CapCut 8min',live:false,copy:false,mon:false}
+  ]},
+  {d:21,iso:'2026-06-23',theme:'Antesala del cierre de grupos',top:false,posts:[
+    {t:'A',fmt:'Foto+texto bold',hook:'Mañana se decide todo en varios grupos a la vez. El caos perfecto.',src:'@433 style',cap:'Foto + texto sobre la última jornada simultánea.',cta:'💬 ¿Qué grupo es el más impredecible?',tool:'Canva 5min',live:true,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'Soft-sell hito',hook:'Día 13 del Mundial, X seguidores. El contenido con sistema funciona.',src:'@mundofutbol style',cap:'Captura de crecimiento + texto. Prueba social para tu servicio.',cta:'📩 ¿Lo quieres para tu marca? Bio.',tool:'CapCut 8min',live:false,copy:false,mon:true}
+  ]},
+  {d:22,iso:'2026-06-24',theme:'Cierre de grupos se acerca',top:false,posts:[
+    {t:'A',fmt:'Stat card oscura',hook:'Este Mundial ya ha tenido más goles que el anterior a estas alturas. El dato.',src:'@goal style',cap:'Card comparativa con ediciones anteriores. Bold.',cta:'💬 ¿Mejor Mundial de los últimos años?',tool:'Canva 5min',live:true,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'POV cultura',hook:'POV: ya conoces a los del bar por su nombre. El Mundial une.',src:'@mundofutbol style',cap:'Foto de ambiente + audio cálido. Comunidad.',cta:'📍 ¿Con quién ves los partidos?',tool:'CapCut 5min',live:false,copy:false,mon:false}
+  ]},
+
+  // ====== MUNDIAL · FASE DE GRUPOS III + R32 · DÍAS 23–29 (25 jun – 1 jul) ======
+  {d:23,iso:'2026-06-25',theme:'Última jornada de grupos arranca',top:false,posts:[
+    {t:'A',fmt:'Foto+texto bold',hook:'Hoy alguien se va a casa que nadie esperaba. La última jornada no perdona.',src:'@433 style',cap:'Foto + texto sobre las eliminaciones del día.',cta:'💬 ¿Qué eliminación te dolería más?',tool:'Canva 5min',live:true,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'POV despedida',hook:'POV: tu selección se va en grupos y ya estás pensando en 2030.',src:'@mundofutbol style',cap:'Audio melancólico trending + foto. El duelo del hincha.',cta:'💬 ¿Ya pasaste el duelo?',tool:'CapCut 5min',live:true,copy:false,mon:false}
+  ]},
+  {d:24,iso:'2026-06-26',theme:'Se completan los octavos',top:false,posts:[
+    {t:'A',fmt:'Stat card oscura',hook:'El gran favorito eliminado en grupos es el titular del torneo. El dato del batacazo.',src:'@goal style',cap:'Card con el dato de la sorpresa mayúscula.',cta:'💬 ¿Te lo esperabas?',tool:'Canva 5min',live:true,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'Soft-sell proceso',hook:'Así monto un carrusel de cruces en 6 minutos. Spoiler: lo hago para marcas también.',src:'@ftbl style',cap:'Screen recording de tu proceso. Posicionamiento natural.',cta:'📩 ¿Tu marca lo quiere? Bio.',tool:'CapCut 8min',live:false,copy:false,mon:true}
+  ]},
+  {d:25,iso:'2026-06-27',theme:'⭐ FIN DE LA FASE DE GRUPOS',top:true,posts:[
+    {t:'A',fmt:'Foto+texto bold',hook:'Se acabó la fase de grupos. Este ha sido el resumen brutal en una imagen.',src:'@433 style',cap:'Foto épica + texto. Cierre de fase. Tono de hito.',cta:'💬 ¿Tu momento de la fase de grupos?',tool:'Canva 8min',live:true,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'POV cambio de fase',hook:'POV: se acabaron los partidos de margen. Ahora cada error te manda a casa.',src:'@mundofutbol style',cap:'Audio de tensión + foto. El cambio de chip emocional.',cta:'🔔 Empiezan los octavos. Activa avisos.',tool:'CapCut 5min',live:true,copy:false,mon:true}
+  ]},
+  {d:26,iso:'2026-06-28',theme:'Octavos de final — arranque',top:true,posts:[
+    {t:'A',fmt:'Foto+texto bold',hook:'Primer partido a vida o muerte del Mundial. Aquí ya no hay mañana.',src:'@433 style',cap:'Foto + texto sobre el primer octavo. Sube la intensidad del contenido.',cta:'⚽ ¿Quién pasa hoy?',tool:'Canva 5min',live:true,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'POV octavos',hook:'POV: el nivel de tensión en octavos no es sano para nadie.',src:'@mundofutbol style',cap:'Audio de máxima tensión + foto. Reel emocional.',cta:'😂 ¿Cómo llevas los nervios?',tool:'CapCut 5min',live:true,copy:false,mon:false}
+  ]},
+  {d:27,iso:'2026-06-29',theme:'Octavos de final — continúan',top:false,posts:[
+    {t:'A',fmt:'Stat card oscura',hook:'El dato que explica por qué los favoritos están sufriendo tanto en octavos.',src:'@goal style',cap:'Card con el stat de la ronda. Análisis.',cta:'💬 ¿Cae algún grande?',tool:'Canva 5min',live:true,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'POV cultura',hook:'POV: ya no te queda selección pero no puedes parar de ver el Mundial.',src:'@mundofutbol style',cap:'Audio melancólico-divertido + foto. El neutral enganchado.',cta:'💬 ¿A quién apoyas ahora?',tool:'CapCut 5min',live:false,copy:false,mon:false}
+  ]},
+  {d:28,iso:'2026-06-30',theme:'Cierre de octavos',top:false,posts:[
+    {t:'A',fmt:'Foto+texto bold',hook:'Ya conocemos a los 8 mejores del mundo. Y hay una ausencia que duele.',src:'@433 style',cap:'Foto + texto sobre los cuartofinalistas. Reactivo.',cta:'💬 ¿Qué ausencia no esperabas?',tool:'Canva 5min',live:true,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'Soft-sell hito',hook:'17 días de Mundial. Esto es lo que ha crecido la cuenta con sistema y constancia.',src:'@mundofutbol style',cap:'Captura de crecimiento + texto. Prueba social fuerte para vender el servicio.',cta:'📩 ¿Tu marca quiere estos números? Bio.',tool:'CapCut 8min',live:false,copy:false,mon:true}
+  ]},
+  {d:29,iso:'2026-07-01',theme:'Antesala de cuartos',top:false,posts:[
+    {t:'A',fmt:'Stat card oscura',hook:'Solo una de estas 8 selecciones ha ganado un Mundial antes. El dato del cuadro.',src:'@goal style',cap:'Card con el dato histórico de los cuartofinalistas.',cta:'💬 ¿Campeón nuevo o de siempre?',tool:'Canva 5min',live:true,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'POV cuartos',hook:'POV: mañana son los cuartos y ya no puedes pensar en otra cosa.',src:'@mundofutbol style',cap:'Audio de tensión + foto. La antesala emocional.',cta:'🔔 Activa avisos para los cuartos.',tool:'CapCut 5min',live:true,copy:false,mon:false}
+  ]},
+
+  // ====== MUNDIAL · OCTAVOS/CUARTOS · DÍAS 30–36 (2–8 jul) ======
+  {d:30,iso:'2026-07-02',theme:'⭐ Cuartos de final — primeros cruces',top:true,posts:[
+    {t:'A',fmt:'Foto+texto bold',hook:'Primer cuarto de final. A partir de aquí todos los partidos son una final.',src:'@433 style',cap:'Foto + texto, máxima épica. Sube otra vez la intensidad.',cta:'⚽ ¿Quién se mete en semis?',tool:'Canva 5min',live:true,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'POV cuartos',hook:'POV: estás viendo un cuarto de final de Mundial y no respiras hace 20 minutos.',src:'@mundofutbol style',cap:'Audio de máxima tensión + foto de bar. Reel emocional del día.',cta:'📍 ¿Dónde lo viviste?',tool:'CapCut 5min',live:true,copy:false,mon:true}
+  ]},
+  {d:31,iso:'2026-07-03',theme:'Cuartos de final — continúan',top:false,posts:[
+    {t:'A',fmt:'Stat card oscura',hook:'El dato que demuestra que este es el mejor cuarto de final en años.',src:'@goal style',cap:'Card con el stat del partidazo. Reactivo.',cta:'💬 ¿Mejor partido del torneo?',tool:'Canva 5min',live:true,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'Soft-sell proceso',hook:'Cómo reacciono a un resultado en directo y lo publico en 3 minutos. Esto vendo a marcas.',src:'@ftbl style',cap:'Screen recording de tu flujo reactivo. Posicionamiento.',cta:'📩 ¿Tu marca quiere reacción en tiempo real? Bio.',tool:'CapCut 8min',live:false,copy:false,mon:true}
+  ]},
+  {d:32,iso:'2026-07-04',theme:'Cierre de cuartos',top:false,posts:[
+    {t:'A',fmt:'Foto+texto bold',hook:'Estos son los 4 mejores del mundo. El Mundial se ha reducido a un puñado.',src:'@433 style',cap:'Foto + texto sobre los semifinalistas. Reactivo, tono de hito.',cta:'💬 ¿Final que te gustaría ver?',tool:'Canva 5min',live:true,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'POV semis',hook:'POV: quedan 4 selecciones y una de ellas va a hacer historia en días.',src:'@mundofutbol style',cap:'Audio épico + foto. La recta final emocional.',cta:'🔔 Vienen las semis. Activa avisos.',tool:'CapCut 5min',live:true,copy:false,mon:false}
+  ]},
+  {d:33,iso:'2026-07-05',theme:'Días entre cuartos y semis — análisis',top:false,posts:[
+    {t:'A',fmt:'Stat card oscura',hook:'El jugador del torneo hasta ahora según los datos no es el que crees.',src:'@goal style',cap:'Card con stats del mejor jugador real vs el mediático.',cta:'💬 ¿Quién es tu MVP del Mundial?',tool:'Canva 5min',live:false,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'Soft-sell hito',hook:'Llevamos X seguidores y el torneo aún no acabó. Esto es contenido con método.',src:'@mundofutbol style',cap:'Captura del crecimiento + texto. Prueba social para tu servicio de gestión de contenido.',cta:'📩 ¿Quieres este método para tu marca? Bio.',tool:'CapCut 8min',live:false,copy:false,mon:true}
+  ]},
+  {d:34,iso:'2026-07-06',theme:'Antesala de semifinales',top:false,posts:[
+    {t:'A',fmt:'Foto+texto bold',hook:'Mañana, semifinal de Mundial. Lo que está en juego no se puede medir.',src:'@433 style',cap:'Foto épica + texto. Máxima carga emocional. Sube la intensidad.',cta:'⚽ ¿Tu favorito para la final?',tool:'Canva 5min',live:true,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'POV semis',hook:'POV: una semifinal de Mundial y sientes que no controlas tu propia respiración.',src:'@mundofutbol style',cap:'Audio de tensión máxima + foto. El reel de la antesala.',cta:'🔔 Activa avisos. Mañana, semis.',tool:'CapCut 5min',live:true,copy:false,mon:false}
+  ]},
+  {d:35,iso:'2026-07-07',theme:'⭐ Primera semifinal',top:true,posts:[
+    {t:'A',fmt:'Foto+texto bold',hook:'Semifinal de Mundial. El partido que separa la gloria del olvido.',src:'@433 style',cap:'Foto + texto en caliente, máxima épica. El día más visto hasta ahora.',cta:'⚽ ¿Quién va a la final?',tool:'Canva 5min',live:true,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'POV finalista',hook:'POV: tu selección acaba de meterse en una final de Mundial.',src:'@mundofutbol style',cap:'Audio de euforia máxima + foto de bar. El reel más emotivo del torneo hasta ahora.',cta:'📍 ¿Dónde lo celebraste?',tool:'CapCut 5min',live:true,copy:false,mon:true}
+  ]},
+  {d:36,iso:'2026-07-08',theme:'⭐ Segunda semifinal',top:true,posts:[
+    {t:'A',fmt:'Foto+texto bold',hook:'Hoy se completa la final del Mundial 2026. El segundo billete está en juego.',src:'@433 style',cap:'Foto + texto en caliente. Día de máxima audiencia.',cta:'⚽ ¿Quién acompaña al primer finalista?',tool:'Canva 5min',live:true,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'POV final',hook:'POV: ya sabemos quién juega la final y el cuerpo no aguanta la espera.',src:'@mundofutbol style',cap:'Audio épico + foto. La cuenta atrás hacia la final.',cta:'🔔 La final se acerca. Activa avisos.',tool:'CapCut 5min',live:true,copy:false,mon:false}
+  ]},
+
+  // ====== MUNDIAL · SEMIS + FINAL · DÍAS 37–47 (9–19 jul) ======
+  {d:37,iso:'2026-07-09',theme:'Camino a la final — análisis del cruce',top:false,posts:[
+    {t:'A',fmt:'Stat card oscura',hook:'El dato que dice quién parte como favorito en la final. Y sorprende.',src:'@goal style',cap:'Card con el stat clave de la final. Credibilidad.',cta:'💬 ¿De acuerdo con el favorito?',tool:'Canva 5min',live:false,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'Soft-sell hito',hook:'A las puertas de la final, esto es lo que ha crecido la cuenta. El sistema funciona.',src:'@mundofutbol style',cap:'Captura del crecimiento total + texto. Tu mejor prueba social para cerrar clientes.',cta:'📩 ¿Tu marca quiere estos resultados? Bio.',tool:'CapCut 8min',live:false,copy:false,mon:true}
+  ]},
+  {d:38,iso:'2026-07-10',theme:'Previa de la final — duelos',top:false,posts:[
+    {t:'A',fmt:'Foto+texto bold',hook:'La final del Mundial se va a decidir en este duelo concreto. Apúntalo.',src:'@433 style',cap:'Foto + texto sobre el duelo clave de la final.',cta:'💬 ¿Quién gana ese duelo?',tool:'Canva 5min',live:false,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'POV final',hook:'POV: tu selección juega una final de Mundial y no sabes si reír o llorar.',src:'@mundofutbol style',cap:'Audio emotivo + foto. La emoción contenida.',cta:'💬 ¿Cómo estás llevando la previa?',tool:'CapCut 5min',live:false,copy:false,mon:false}
+  ]},
+  {d:39,iso:'2026-07-11',theme:'Previa de la final — historia',top:false,posts:[
+    {t:'A',fmt:'Stat card oscura',hook:'La estadística histórica que casi siempre acierta el ganador de una final de Mundial.',src:'@goal style',cap:'Card con el dato histórico predictivo. Credibilidad.',cta:'💬 ¿Crees en las estadísticas?',tool:'Canva 5min',live:false,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'POV nostalgia',hook:'POV: esta puede ser la final que recuerdes el resto de tu vida.',src:'@mundofutbol style',cap:'Audio épico + foto. El peso del momento.',cta:'💬 ¿Cuál final recuerdas para siempre?',tool:'CapCut 8min',live:false,copy:false,mon:false}
+  ]},
+  {d:40,iso:'2026-07-12',theme:'Recta final — máximo hype',top:false,posts:[
+    {t:'A',fmt:'Foto+texto bold',hook:'A 3 días de la final del Mundial 2026. Esto ya es otra dimensión.',src:'@433 style',cap:'Foto épica + texto. Cuenta atrás visible.',cta:'⚽ Comenta tu marcador para la final.',tool:'Canva 5min',live:false,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'Soft-sell proceso',hook:'Cómo preparo el contenido de un partidazo con antelación. Esto lo monto para marcas.',src:'@ftbl style',cap:'Screen recording de tu preparación. Posicionamiento de servicio.',cta:'📩 ¿Tu marca quiere esta preparación? Bio.',tool:'CapCut 8min',live:false,copy:false,mon:true}
+  ]},
+  {d:41,iso:'2026-07-13',theme:'Recta final — predicciones',top:false,posts:[
+    {t:'A',fmt:'Stat card oscura',hook:'Mi predicción de la final, con datos y sin miedo. Apúntala.',src:'@goal style',cap:'Card con tu pronóstico razonado. Accountability hook.',cta:'📌 Comenta tu pronóstico de la final.',tool:'Canva 5min',live:false,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'POV víspera',hook:'POV: faltan 2 días para la final y ya estás contando las horas.',src:'@mundofutbol style',cap:'Audio de tensión creciente + foto.',cta:'🔔 Activa avisos para la final.',tool:'CapCut 5min',live:false,copy:false,mon:false}
+  ]},
+  {d:42,iso:'2026-07-14',theme:'Tercer puesto + víspera',top:false,posts:[
+    {t:'A',fmt:'Foto+texto bold',hook:'El partido por el tercer puesto es el más triste e infravalorado del Mundial.',src:'@433 style',cap:'Foto + texto sobre el partido de consolación.',cta:'💬 ¿Tiene sentido el tercer puesto?',tool:'Canva 5min',live:true,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'POV víspera final',hook:'POV: mañana es la final del Mundial y sientes que termina una época.',src:'@mundofutbol style',cap:'Audio emotivo + foto. El peso de la víspera.',cta:'🔔 Mañana, la final. Activa avisos.',tool:'CapCut 5min',live:true,copy:false,mon:true}
+  ]},
+  {d:43,iso:'2026-07-15',theme:'Día de previa total a la final',top:false,posts:[
+    {t:'A',fmt:'Foto+texto bold',hook:'Hoy se decide quién es el mejor del mundo. No hay segunda oportunidad.',src:'@433 style',cap:'Foto épica de la final + texto. Publica por la mañana del partido.',cta:'⚽ Último pronóstico: ¿quién gana?',tool:'Canva 8min',live:true,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'POV antes de la final',hook:'POV: quedan horas para la final del Mundial y el estómago ya lo sabe.',src:'@mundofutbol style',cap:'Audio de máxima tensión + foto de bar llenándose.',cta:'📍 ¿Con quién la ves?',tool:'CapCut 5min',live:true,copy:false,mon:false}
+  ]},
+  {d:44,iso:'2026-07-16',theme:'Recta final del ciclo de contenido',top:false,posts:[
+    {t:'A',fmt:'Stat card oscura',hook:'El mejor jugador del Mundial según las métricas avanzadas. El Balón de Oro merecido.',src:'@goal style',cap:'Card con stats del mejor real vs el ganador probable del premio.',cta:'💬 ¿Quién merece el Balón de Oro del torneo?',tool:'Canva 5min',live:false,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'Soft-sell hito',hook:'Casi 47 días, X seguidores. Esto es lo que construye un sistema de contenido bien hecho.',src:'@mundofutbol style',cap:'Captura del crecimiento total + texto. El cierre de tu argumento de venta de gestión de contenido.',cta:'📩 ¿Quieres este resultado para tu marca? Bio.',tool:'CapCut 8min',live:false,copy:false,mon:true}
+  ]},
+  {d:45,iso:'2026-07-17',theme:'Resaca de la final — el campeón',top:false,posts:[
+    {t:'A',fmt:'Foto+texto bold',hook:'Hay un nuevo campeón del mundo. Y esta imagen lo dice todo.',src:'@433 style',cap:'Foto del campeón + texto épico. En caliente tras la final.',cta:'🏆 ¿Justo campeón? Comenta.',tool:'Canva 8min',live:true,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'POV campeón',hook:'POV: acabas de ver a tu selección/al campeón levantar la copa del mundo.',src:'@mundofutbol style',cap:'Audio de euforia + foto. El reel emocional del título.',cta:'📍 ¿Dónde lo viviste?',tool:'CapCut 5min',live:true,copy:false,mon:true}
+  ]},
+  {d:46,iso:'2026-07-18',theme:'Balance del torneo + rendición de cuentas',top:false,posts:[
+    {t:'A',fmt:'Stat card oscura',hook:'¿El Mundial 2026 entra en el top 5 de la historia? Mi veredicto con datos.',src:'@goal style',cap:'Card comparativa con los mejores Mundiales. El 2026 en su posición.',cta:'🗳️ ¿Dónde lo pones en el ranking histórico?',tool:'Canva 8min',live:false,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'Gracias comunidad',hook:'47 días. Cientos de posts. Y la comunidad que construimos alrededor de este Mundial.',src:'@mundofutbol style',cap:'Agradecimiento genuino + captura del crecimiento. Cierra y deja la puerta abierta a marcas.',cta:'💬 ¿Cuál fue tu post favorito? Y marcas: link en bio.',tool:'InShot 5min',live:false,copy:false,mon:true}
+  ]},
+  {d:47,iso:'2026-07-19',theme:'⭐ Día 47 — cierre del ciclo y lanzamiento del mes 2',top:true,posts:[
+    {t:'A',fmt:'Foto+texto bold',hook:'El contenido que más alcance tuvo en estos 47 días y lo que me enseñó.',src:'@goal style',cap:'Recap del post más viral del proyecto. Stats reales. Lecciones. Tono de cierre.',cta:'🏆 ¿Cuál fue tu post favorito de todos?',tool:'Canva 8min',live:false,copy:false,mon:false},
+    {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false},
+    {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false},
+    {t:'D',blank:true,slot:'Meme / debate del día',mon:false},
+    {t:'E',fmt:'Lanzamiento mes 2 + cierre comercial',hook:'El Mundial terminó. El contenido no. Esto es lo que viene — y lo que puedo hacer para tu marca.',src:'@mundofutbol style',cap:'Teaser del mes 2 (ligas) + cierre comercial directo: enseña los números finales y abre la puerta a clientes de gestión de contenido. Máxima energía.',cta:'📩 Marcas: hablamos por DM o por el link en bio. 🔔 Resto: activa avisos para el mes 2.',tool:'CapCut 8min',live:false,copy:false,mon:true}
+  ]}
+];
+
+const FMT_CLS = {A:'fA',B:'fB',C:'fC',D:'fD',E:'fE'};
+const P_CLS = {A:'pA',B:'pB',C:'pC',D:'pD',E:'pE'};
+const P_LBL = {A:'Post 1 · 9am',B:'Post 2 · 11am',C:'Post 3 · 13h',D:'Post 4 · 17h',E:'Post 5 · 21h'};
+const P_LBL_PRE = {A:'Post 1 · 9h',B:'Post 2 · 12h',C:'Post 3 · 15h',D:'Post 4 · 18h',E:'Post 5 · 21h'};
+
+function buildCal(containerId){
+  const map={cal1:[1,8],cal2:[9,15],cal3:[16,22],cal4:[23,29],cal5:[30,36],cal6:[37,47]};
+  const wkLabels={
+    cal1:'Pre-lanzamiento — Días 1–8 · 3–10 jun · 3 posts/día · mismo contenido en Instagram y TikTok',
+    cal2:'Mundial: Fase de grupos I — Días 9–15 · 11–17 jun · 5 posts/día',
+    cal3:'Mundial: Fase de grupos II — Días 16–22 · 18–24 jun · 5 posts/día',
+    cal4:'Mundial: Fin de grupos + Octavos (R32) — Días 23–29 · 25 jun–1 jul',
+    cal5:'Mundial: Octavos y Cuartos — Días 30–36 · 2–8 jul',
+    cal6:'Mundial: Semifinales y Final — Días 37–47 · 9–19 jul'
+  };
+  const [from,to]=map[containerId];
+  const el=document.getElementById(containerId);
+
+  let html=`<div class="wk-lbl">${wkLabels[containerId]}</div>`;
+
+  for(let i=from;i<=to;i++){
+    const day=DAYS[i-1];
+    const isPre=!!day.pre;
+    const subText = day.top
+      ? '⭐ Día de máxima producción — prioriza aquí'
+      : (isPre ? '5 posts · 2 fijos + 3 huecos · ambas plataformas (mismo contenido)' : '5 posts · 2 fijos + 3 los rellena tu skill de tendencias');
+    html+=`<div class="day-block">
+      <div class="day-hdr">
+        <div class="day-num${day.top?' top':''}">${String(day.d).padStart(2,'0')}<div class="day-date">${DATES[day.d]||''}</div></div>
+        <div class="day-meta">
+          <div class="day-title">${day.theme}</div>
+          <div class="day-sub">${subText}</div>
+        </div>
+      </div>
+      <div class="posts-grid">`;
+
+    day.posts.forEach(p=>{
+      const lbl = isPre ? (P_LBL_PRE[p.t]||'Post') : P_LBL[p.t];
+      if(p.blank){
+        html+=`<div class="pcard blank ${P_CLS[p.t]}">
+          <div class="p-type ${FMT_CLS[p.t]}">${lbl}</div>
+          <div class="blank-mark">🔎 Pendiente</div>
+          <div class="blank-slot">${p.slot||''}</div>
+          <div class="blank-note">Lo rellena tu skill de tendencias</div>
+        </div>`;
+        return;
+      }
+      html+=`<div class="pcard ${P_CLS[p.t]}">
+        <div class="p-type ${FMT_CLS[p.t]}">${lbl}</div>
+        <div class="p-hook">${p.hook}</div>
+        <div class="p-fl">Formato</div><div class="p-val">${p.fmt} · <em style="font-size:10px;color:var(--color-text-tertiary)">${p.src}</em></div>
+        <div class="p-fl">Caption</div><div class="p-val">${p.cap}</div>
+        <div class="p-fl">CTA</div><div class="p-cta">${p.cta}</div>
+        <div class="p-fl">Tool</div><div class="p-val" style="font-size:10px">${p.tool}</div>
+        ${p.live?'<div class="p-live"><div class="p-live-dot"></div>Actualizar con torneo</div>':''}
+        ${p.copy?'<div class="p-copy">🔄 Copiar viral del día</div>':''}
+        ${p.mon?'<div class="p-mon">💰 Toque de monetización</div>':''}
+      </div>`;
+    });
+
+    html+=`</div></div>`;
+  }
+  el.innerHTML=html;
+}
+
+// Build pre-launch (cal1) immediately
+buildCal('cal1');
+document.getElementById('cal1').dataset.built='1';
+</script>
