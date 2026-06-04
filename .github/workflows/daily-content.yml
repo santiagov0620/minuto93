@@ -1,0 +1,64 @@
+name: Tendencias diarias — Calendario Mundial 2026
+
+# Ejecuta todos los días a las 08:00 Europe/Madrid (= 06:00 UTC en verano CEST)
+# El período del Mundial (11 jun – 19 jul 2026) cae íntegramente en CEST (UTC+2).
+# Si quieres usarlo en invierno (CET = UTC+1), cambia el cron a '0 7 * * *'.
+
+on:
+  schedule:
+    - cron: '0 6 * * *'
+
+  # Disparo manual desde GitHub Actions → útil para probar o regenerar un día
+  workflow_dispatch:
+    inputs:
+      fecha:
+        description: 'Fecha a generar (YYYY-MM-DD). Vacío = hoy automático'
+        required: false
+        default: ''
+
+jobs:
+  tendencias:
+    name: Generar tendencias B/C/D
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write   # necesario para hacer push
+
+    steps:
+      # 1 · Checkout de la rama de desarrollo
+      - name: Checkout rama de desarrollo
+        uses: actions/checkout@v4
+        with:
+          ref: claude/serene-ramanujan-2HHkw
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      # 2 · Python + cache de dependencias
+      - name: Configurar Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+          cache-dependency-path: scripts/requirements.txt
+
+      # 3 · Instalar anthropic + pytz
+      - name: Instalar dependencias
+        run: pip install -r scripts/requirements.txt
+
+      # 4 · Identidad git para el commit automático
+      - name: Configurar identidad git
+        run: |
+          git config user.name  "Minuto93 Bot"
+          git config user.email "bot@minuto93"
+
+      # 5 · Generar contenido: investiga tendencias y rellena B/C/D del día
+      - name: Generar contenido del día
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OVERRIDE_DATE: ${{ github.event.inputs.fecha }}
+        run: python scripts/daily_content.py
+
+      # 6 · Push del commit al repositorio (rama de desarrollo, no main)
+      - name: Push cambios a la rama
+        run: |
+          git push origin claude/serene-ramanujan-2HHkw \
+            || echo "Sin commits nuevos que pushear."
