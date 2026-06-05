@@ -1,0 +1,92 @@
+name: Tendencias Diarias — Mundial 2026
+
+# Ejecuta cada mañana a las 08:00 Europe/Madrid (CEST = UTC+2, jun–oct)
+# Para invierno (CET = UTC+1) cambia el cron a '0 7 * * *'
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:         # permite lanzarlo manualmente desde GitHub > Actions
+
+permissions:
+  contents: write            # necesario para que Claude Code haga commit + push
+
+jobs:
+  rellenar-calendario:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configurar identidad git
+        run: |
+          git config user.name  "Tendencias Bot"
+          git config user.email "bot@minuto93.local"
+
+      - name: Rellenar huecos B/C/D del calendario
+        uses: anthropics/claude-code-action@beta
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            Ejecuta la rutina diaria de tendencias del calendario viral Mundial 2026.
+
+            ─── PASO 1 · FECHA ───────────────────────────────────────────────────
+            Obtén la fecha de hoy en Europe/Madrid (formato ISO: YYYY-MM-DD).
+            Puedes calcularla con: TZ=Europe/Madrid date +%Y-%m-%d
+
+            ─── PASO 2 · INVESTIGAR TENDENCIAS ──────────────────────────────────
+            Lee tendencias-mundial.md y ejecuta su flujo de trabajo al completo:
+            · Busca en YouTube Shorts, Instagram Reels, TikTok, X y Reddit las
+              tendencias de fútbol / Mundial 2026 de las últimas 24-48 h.
+            · Métrica: volumen × velocidad × presencia en varias plataformas.
+              Un tema en 3+ redes a la vez es tendencia real, no ruido.
+            · Genera EXACTAMENTE 3 objetos de contenido:
+
+              B — Reactivo (lo más viral del día)
+                  copy:true, live:true
+
+              C — Carrusel/dato (el dato o carrusel del tema caliente)
+                  copy:false, live:true
+
+              D — Meme/debate (el ángulo irónico o polémico)
+                  copy:false, live:true
+
+            · Cada objeto DEBE incluir todos estos campos (sin excepción):
+              t, fmt, hook, src, cap, cta, tool, live, copy, mon
+
+            · Si no hay tendencia clara hoy, usa el mejor ángulo evergreen
+              y avisa en el resumen final (no te lo inventes como "tendencia").
+
+            ─── PASO 3 · ACTUALIZAR EL CALENDARIO ───────────────────────────────
+            Abre calendario_viral_mundial_2026_v6.html:
+            · Localiza en el array DAYS el objeto cuyo campo iso == fecha de hoy.
+            · En ESE día (y SOLO ese día), sustituye los 3 objetos con blank:true
+              (t:'B', t:'C', t:'D') por los 3 objetos reales que acabas de generar.
+            · Elimina blank:true y slot de cada objeto sustituido.
+            · Mantén el orden A → B → C → D → E exactamente.
+            · NUNCA toques t:'A' ni t:'E', ni ningún otro día del calendario.
+            · Guarda el archivo.
+
+            ─── PASO 4 · VERIFICAR Y COMMIT ─────────────────────────────────────
+            · Verifica que el array JS del HTML no está roto (sintaxis válida).
+            · Haz commit con este mensaje exacto (pon la fecha real):
+                Tendencias YYYY-MM-DD: huecos B/C/D rellenados
+            · Haz git push origin HEAD para guardar los cambios en el repositorio.
+
+            ─── PASO 5 · RESUMEN ────────────────────────────────────────────────
+            Imprime un resumen con:
+            · Fecha procesada
+            · Los 3 posts insertados (hook, formato, herramienta de cada uno)
+            · Si el contenido se apoya en tendencia real (con señal citada) o evergreen
+            · Cualquier incidencia o aviso relevante
+
+            ════════════════════════════════════════════════════════════════════
+            REGLAS ABSOLUTAS — no negociables:
+            · No publiques en ninguna red social ni plataforma externa.
+            · No toques t:'A' ni t:'E' en ningún día.
+            · No modifiques ningún otro día del calendario.
+            · Respeta el esquema exacto: t, fmt, hook, src, cap, cta, tool, live, copy, mon.
+            ════════════════════════════════════════════════════════════════════
