@@ -1,0 +1,163 @@
+name: Tendencias diarias — Slots B/C/D
+
+# Corre todos los días a las 08:00 Europe/Madrid (CEST = UTC+2, vigente junio–julio)
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:         # disparo manual para pruebas
+
+permissions:
+  contents: write            # necesario para que git push funcione
+
+jobs:
+  rellenar-tendencias:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Rellenar huecos B/C/D con Claude Code
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          model: claude-opus-4-8
+          allowed_tools: 'Bash,Read,Edit,Write,WebSearch,WebFetch'
+          max_turns: '25'
+          prompt: |
+            Eres el bot de contenido diario de la cuenta de fútbol @minuto93.
+            Tu misión: rellenar los slots B, C y D del día de hoy en el calendario HTML,
+            sin publicar en ninguna red social.
+
+            ═══════════════════════════════════════════════════
+            PASO 1 — Obtén la fecha de hoy en Madrid
+            ═══════════════════════════════════════════════════
+            Ejecuta en bash: TZ='Europe/Madrid' date +%Y-%m-%d
+            Guarda el resultado como FECHA_HOY (YYYY-MM-DD).
+
+            ═══════════════════════════════════════════════════
+            PASO 2 — Lee las instrucciones de la skill
+            ═══════════════════════════════════════════════════
+            Lee el archivo `tendencias-mundial.md` completo.
+            Contiene: el flujo de investigación, el esquema exacto de los objetos,
+            la voz de marca, los hooks de ejemplo y las reglas de copy:true/live:true.
+            Léelo entero ANTES de buscar tendencias.
+
+            ═══════════════════════════════════════════════════
+            PASO 3 — Investiga tendencias (últimas 24–48 horas)
+            ═══════════════════════════════════════════════════
+            Usa WebSearch y WebFetch para rastrear señales en las 5 plataformas:
+
+            • YouTube Shorts — busca: "Mundial 2026 highlights today", "World Cup 2026 [fecha]",
+              "[jugador/selección] gol". Mide: vistas + velocidad (cuántas horas tiene el vídeo).
+            • X/Twitter — busca trending en España y LATAM: "Mundial 2026", nombre del jugador
+              del día, "VAR", "árbitro". Señal: posición en trending + volumen de debate.
+            • Reddit — r/soccer y r/futbol: busca match threads y posts del día.
+              Señal: upvotes + nº de comentarios en pocas horas.
+            • TikTok — hashtags: #Mundial2026 #WorldCup2026 #futbol + nombre del jugador del día.
+              Señal: vistas del sonido + vídeos con ese hashtag en 24h.
+            • Instagram — qué están publicando hoy: @433, @goal, @brfootball, @ftbl, @mundofutbol.
+              Señal: likes + comentarios + formato que se repite en varias cuentas.
+
+            Identifica la TENDENCIA DOMINANTE. Prioridad:
+            1. Algo del Mundial que esté pasando HOY (gol, polémica, lesión, sorpresa).
+            2. Si no hay partido caliente: el debate de fútbol más activo del día.
+            3. Relevancia para audiencia hispanohablante (España + LATAM primero).
+
+            Si no encuentras tendencia clara: usa el mejor ángulo evergreen y anótalo en el resumen.
+
+            ═══════════════════════════════════════════════════
+            PASO 4 — Genera los 3 objetos JavaScript (B, C, D)
+            ═══════════════════════════════════════════════════
+            Genera exactamente 3 objetos JavaScript en UNA SOLA LÍNEA cada uno, sin saltos
+            de línea internos, con los campos en este orden exacto:
+
+            Slot B — Reactivo del día (copy viral):
+            {t:'B',fmt:'...',hook:'...',src:'...',cap:'...',cta:'...',tool:'...',live:true,copy:true,mon:false}
+
+            Slot C — Carrusel/dato (guardados):
+            {t:'C',fmt:'...',hook:'...',src:'...',cap:'...',cta:'...',tool:'...',live:true,copy:false,mon:false}
+
+            Slot D — Meme/debate (comentarios):
+            {t:'D',fmt:'...',hook:'...',src:'...',cap:'...',cta:'...',tool:'...',live:true,copy:false,mon:false}
+
+            Valores válidos para cada campo (tal como aparecen en tendencias-mundial.md):
+            • fmt: formato corto, ej. "Split debate", "Stat card oscura", "Carrusel goleadores"
+            • hook: frase gancho en español, con opinión o pregunta directa
+            • src: una de '@433 style' | '@goal style' | '@brfootball style' | '@ftbl style' | '@mundofutbol style' | 'Las 5 cuentas'
+            • cap: descripción breve de cómo montarlo (qué imagen, cuántos slides, qué texto)
+            • cta: emoji + llamada a comentar/guardar/compartir
+            • tool: 'Canva 5min' | 'Canva 10min' | 'Canva 15min' | 'CapCut 5min' | 'InShot 5min'
+
+            ═══════════════════════════════════════════════════
+            PASO 5 — Edita el calendario HTML
+            ═══════════════════════════════════════════════════
+            Lee el archivo `calendario_viral_mundial_2026_v6.html`.
+
+            a) Localiza el objeto del array DAYS cuyo campo `iso` sea igual a FECHA_HOY.
+               Ejemplo de lo que buscarás: iso:'2026-06-11' (si hoy fuese el 11 de junio).
+
+            b) Dentro del array `posts` de ESE día, encuentra los 3 objetos con blank:true:
+               {t:'B',blank:true,slot:'Reactivo — lo más viral del día',mon:false}
+               {t:'C',blank:true,slot:'Carrusel / dato del día',mon:false}
+               {t:'D',blank:true,slot:'Meme / debate del día',mon:false}
+
+            c) Sustituye CADA objeto blank por su objeto real (generado en el Paso 4).
+               • Elimina los campos blank:true y slot:'...' del objeto original.
+               • El nuevo objeto NO lleva blank ni slot; solo los 10 campos del esquema.
+               • Mantén el orden A, B, C, D, E dentro del array posts de ese día.
+
+            PROHIBICIONES ABSOLUTAS:
+            ✗ No modifiques ningún otro día del calendario.
+            ✗ No toques los slots A ni E (son fijos).
+            ✗ No alteres ningún otro campo del objeto del día (d, iso, pre, theme, top).
+            ✗ No rompas la sintaxis del array DAYS (comas, llaves, comillas).
+
+            ═══════════════════════════════════════════════════
+            PASO 6 — Verifica la sintaxis del array DAYS
+            ═══════════════════════════════════════════════════
+            Tras editar, comprueba en el HTML:
+            • Que cada objeto tiene sus llaves { } correctamente cerradas.
+            • Que las comas entre objetos son correctas (no falta ni sobra ninguna).
+            • Que los apóstrofes dentro de los strings están escapados si los hay.
+            Si detectas un error, corrígelo antes de continuar.
+
+            ═══════════════════════════════════════════════════
+            PASO 7 — Commit y push
+            ═══════════════════════════════════════════════════
+            Ejecuta estos comandos bash (sustituye FECHA_HOY por la fecha real):
+
+            git config user.name "Tendencias Bot"
+            git config user.email "tendencias-bot@minuto93.com"
+            git add calendario_viral_mundial_2026_v6.html
+            git commit -m "Tendencias FECHA_HOY: huecos B/C/D rellenados"
+            git push
+
+            ═══════════════════════════════════════════════════
+            PASO 8 — Imprime el resumen del día
+            ═══════════════════════════════════════════════════
+            Termina imprimiendo exactamente este bloque (rellena los […]):
+
+            ╔══════════════════════════════════════════════╗
+            ║  TENDENCIAS DEL DÍA — [FECHA_HOY]           ║
+            ╚══════════════════════════════════════════════╝
+
+            🔴 POST B — Reactivo
+            Hook:     [hook insertado]
+            Formato:  [fmt] · Herramienta: [tool]
+            Fuente:   [señal concreta: plataforma + dato de tráfico]
+
+            🔵 POST C — Carrusel / Dato
+            Hook:     [hook insertado]
+            Formato:  [fmt] · Herramienta: [tool]
+            Fuente:   [señal concreta]
+
+            🟣 POST D — Meme / Debate
+            Hook:     [hook insertado]
+            Formato:  [fmt] · Herramienta: [tool]
+            Fuente:   [señal concreta]
+
+            📌 Notas: [si alguna pieza es evergreen por falta de tendencia, indícalo; si todo es reactivo, escribe "Todas las piezas son reactivas al día"]
