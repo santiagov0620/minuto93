@@ -1,0 +1,80 @@
+name: Tendencias diarias — Mundial 2026
+
+on:
+  schedule:
+    # 06:00 UTC = 08:00 CEST (Europe/Madrid en verano, UTC+2)
+    # Cubre todo el período del Mundial 2026 (junio–julio) y temporada alta.
+    - cron: '0 6 * * *'
+    # 07:00 UTC = 08:00 CET (Europe/Madrid en invierno, UTC+1)
+    - cron: '0 7 * * *'
+
+  # Permite lanzar la rutina manualmente desde la pestaña "Actions" de GitHub
+  workflow_dispatch:
+    inputs:
+      fecha_override:
+        description: 'Fecha manual (YYYY-MM-DD). Vacío = hoy en Madrid.'
+        required: false
+        default: ''
+
+permissions:
+  contents: write   # Necesario para git push
+
+env:
+  TZ: Europe/Madrid  # El script usa zoneinfo, pero dejamos la variable de entorno también
+
+jobs:
+  tendencias:
+    name: Generar tendencias B/C/D
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    # Evita que las dos entradas de cron se solapen en las transiciones de horario.
+    # Si ya hay una ejecución activa de este workflow, la nueva espera.
+    concurrency:
+      group: tendencias-diarias
+      cancel-in-progress: false
+
+    steps:
+      # ── 1. Checkout ──────────────────────────────────────────────────────────
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          # Usa el token con permisos de escritura para el push final
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      # ── 2. Python ────────────────────────────────────────────────────────────
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar dependencias
+        run: pip install --quiet anthropic
+
+      # ── 3. Git identity ──────────────────────────────────────────────────────
+      - name: Configurar identidad git
+        run: |
+          git config user.name  "Minuto93 Bot"
+          git config user.email "bot@minuto93.auto"
+
+      # ── 4. Ejecutar el script ─────────────────────────────────────────────────
+      - name: Generar y pegar tendencias del día
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # Si se pasó fecha manual vía workflow_dispatch, el script la usa
+          FECHA_OVERRIDE: ${{ github.event.inputs.fecha_override }}
+        run: python scripts/daily_tendencias.py
+
+      # ── 5. Push ──────────────────────────────────────────────────────────────
+      # Solo empuja si el script creó un commit (el calendario fue modificado).
+      - name: Push al repositorio
+        run: |
+          # Comprueba si hay commits nuevos respecto al remoto
+          if git status --porcelain | grep -q '' || \
+             [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+            git push -u origin main
+            echo "✓ Calendario actualizado y subido."
+          else
+            echo "ℹ️  Sin cambios que subir (el día no estaba en el calendario o ya estaba relleno)."
+          fi
