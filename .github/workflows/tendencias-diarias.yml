@@ -1,0 +1,60 @@
+name: Tendencias Diarias — Rellenar B/C/D
+
+# Ejecuta todos los días a las 08:00 Europe/Madrid (CEST = UTC+2 en verano).
+# Para el período del Mundial 2026 (jun-jul) Madrid está en UTC+2,
+# por eso el cron usa las 06:00 UTC.
+
+on:
+  schedule:
+    - cron: '0 6 * * *'   # 08:00 CEST = 06:00 UTC (jun-jul 2026)
+
+  # Disparo manual desde la pestaña Actions → útil para probar o rellenar un día concreto.
+  workflow_dispatch:
+    inputs:
+      date_override:
+        description: 'Fecha a rellenar (YYYY-MM-DD). Vacío = hoy en Madrid.'
+        required: false
+        default: ''
+
+# Permiso de escritura para que el bot pueda hacer push del commit.
+permissions:
+  contents: write
+
+jobs:
+  tendencias:
+    name: Generar tendencias del día
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          # Usa el token del repo para que el push tenga permisos
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependencias Python
+        run: pip install --quiet anthropic pytz
+
+      - name: Configurar identidad git del bot
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Ejecutar rutina de tendencias
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DATE_OVERRIDE: ${{ inputs.date_override }}
+        run: python scripts/tendencias_diarias.py
+
+      - name: Push del commit al repositorio
+        # El script ya hace `git commit`; aquí solo pusheamos si hubo cambios.
+        run: |
+          git push origin HEAD \
+            && echo "✓ Push completado." \
+            || echo "ℹ️  Sin commits nuevos — push omitido."
