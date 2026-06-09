@@ -1,0 +1,138 @@
+name: Tendencias Diarias — Mundial 2026
+
+# Ejecuta todos los días a las 08:00 Europe/Madrid (CEST, UTC+2 en verano)
+# Cron en UTC: 06:00 = 08:00 CEST (jun–oct) | 07:00 = 08:00 CET (nov–mar)
+# Durante el Mundial (junio–julio 2026) siempre es CEST → 06:00 UTC correcto
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:    # Permite ejecución manual desde la pestaña Actions
+
+jobs:
+  tendencias-diarias:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # Necesario para hacer commit y push del calendario
+
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Generar tendencias y actualizar calendario
+        uses: anthropics/claude-code-action@beta
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            Eres el asistente diario de contenido viral de fútbol/Mundial 2026. Ejecuta este flujo completo:
+
+            ─── PASO 1 — FECHA ───────────────────────────────────────────────
+            Calcula la fecha de hoy en la zona horaria Europe/Madrid, formato ISO: YYYY-MM-DD.
+
+            ─── PASO 2 — INSTRUCCIONES DE MARCA ─────────────────────────────
+            Lee el archivo `tendencias-mundial.md`. Esas instrucciones definen la voz de marca,
+            el esquema exacto de los objetos y qué buscar en cada plataforma.
+
+            ─── PASO 3 — RADAR DE TENDENCIAS ────────────────────────────────
+            Investiga las últimas 24–48 h de fútbol y Mundial 2026 usando búsqueda web en:
+            YouTube Shorts, Instagram Reels (cuentas @433 @ftbl @brfootball @goal @mundofutbol),
+            TikTok (#Mundial2026 #WorldCup2026 #futbol), X/Twitter (trending España + LATAM) y Reddit
+            (r/soccer, r/futbol, match threads).
+
+            Prioriza en este orden:
+            1. Algo del Mundial que esté pasando HOY (gol, polémica, lesión, sorpresa, declaración).
+            2. Si no hay partido, el debate de fútbol más activo del día.
+            3. Relevancia para audiencia hispanohablante (España + LATAM).
+
+            Si no hay tendencia clara, usa el mejor ángulo evergreen y AVÍSALO en el resumen final.
+
+            Anota siempre la señal concreta ("Short 3M en 14h", "trending #2 X España", "hilo 8k upvotes").
+
+            ─── PASO 4 — GENERA LOS 3 OBJETOS ──────────────────────────────
+            Con la tendencia identificada, genera EXACTAMENTE 3 objetos siguiendo este esquema:
+
+            Slot B (Reactivo — lo más viral del día):
+            {t:'B',fmt:'...',hook:'...',src:'...',cap:'...',cta:'...',tool:'...',live:true,copy:true,mon:false}
+
+            Slot C (Carrusel / dato — para guardados):
+            {t:'C',fmt:'...',hook:'...',src:'...',cap:'...',cta:'...',tool:'...',live:true,copy:false,mon:false}
+
+            Slot D (Meme / debate — para comentarios):
+            {t:'D',fmt:'...',hook:'...',src:'...',cap:'...',cta:'...',tool:'...',live:true,copy:false,mon:false}
+
+            Reglas de los campos:
+            - fmt: formato corto ("Split debate", "Stat card oscura", "Carrusel goleadores"…)
+            - hook: frase gancho en español, directa, con opinión o pregunta
+            - src: '@433 style' / '@goal style' / '@brfootball style' / '@ftbl style' / '@mundofutbol style'
+            - cap: descripción breve de cómo montarlo (qué imagen, cuántos slides, qué texto)
+            - cta: llamada a la acción con emoji al inicio
+            - tool: "Canva 5min" / "Canva 15min" / "CapCut 5min" / "InShot 5min"
+            - live: true si depende de algo de hoy
+            - copy: true solo en slot B (el "copiar viral del día")
+            - mon: false siempre en estos 3 slots
+
+            ─── PASO 5 — ACTUALIZA EL CALENDARIO ───────────────────────────
+            Abre `calendario_viral_mundial_2026_v6.html`.
+            Localiza el objeto del array DAYS cuyo campo `iso` sea EXACTAMENTE la fecha de hoy.
+
+            En ESE objeto (y SOLO en ese objeto):
+            - Sustituye el objeto con `blank:true` cuyo `t` sea 'B' por tu objeto B.
+            - Sustituye el objeto con `blank:true` cuyo `t` sea 'C' por tu objeto C.
+            - Sustituye el objeto con `blank:true` cuyo `t` sea 'D' por tu objeto D.
+            - Elimina los campos `blank:true` y `slot:'...'` del objeto original.
+            - Mantén el orden: A, B, C, D, E.
+            - NO toques los slots A ni E de ningún día.
+            - NO modifiques ningún otro día del calendario.
+
+            ─── PASO 6 — VERIFICA EL HTML ───────────────────────────────────
+            Comprueba que el array DAYS sigue siendo JS válido:
+            - Sin comas finales antes de `}` o `]`.
+            - Sin llaves o corchetes sin cerrar.
+            - Los 3 objetos sustituidos tienen exactamente los campos del esquema.
+
+            ─── PASO 7 — COMMIT Y PUSH ──────────────────────────────────────
+            Configura git:
+              git config user.name "github-actions[bot]"
+              git config user.email "github-actions[bot]@users.noreply.github.com"
+
+            Haz commit SOLO del archivo `calendario_viral_mundial_2026_v6.html` con este mensaje
+            (sustituye <fecha> por la fecha de hoy):
+              "Tendencias <fecha>: huecos B/C/D rellenados"
+
+            Luego haz push al branch actual.
+
+            ─── PASO 8 — RESUMEN FINAL ──────────────────────────────────────
+            Imprime un resumen con este formato exacto:
+
+            ## Resumen Tendencias <fecha>
+
+            **Tendencia dominante:** <tema del día>
+
+            **Fuentes de tráfico:**
+            - <plataforma>: <señal concreta>
+            - <plataforma>: <señal concreta>
+            - <plataforma>: <señal concreta>
+
+            **Posts insertados:**
+
+            **B — Reactivo:**
+            - Hook: <hook>
+            - Formato: <fmt> | Herramienta: <tool>
+            - Caption: <cap>
+            - CTA: <cta>
+
+            **C — Carrusel/dato:**
+            - Hook: <hook>
+            - Formato: <fmt> | Herramienta: <tool>
+            - Caption: <cap>
+            - CTA: <cta>
+
+            **D — Meme/debate:**
+            - Hook: <hook>
+            - Formato: <fmt> | Herramienta: <tool>
+            - Caption: <cap>
+            - CTA: <cta>
+
+            ⚠️ AVISO EVERGREEN: <si algún post es evergreen, indícalo aquí; si todos son reactivos, omite esta línea>
