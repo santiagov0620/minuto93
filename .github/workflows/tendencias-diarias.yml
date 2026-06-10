@@ -1,0 +1,155 @@
+name: Tendencias Diarias — Mundial 2026
+
+# Runs at 06:00 UTC = 08:00 Madrid (CEST/UTC+2) in summer.
+# During winter (CET/UTC+1) it fires at 07:00 Madrid; adjust cron to '0 7 * * *' then.
+on:
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+    inputs:
+      fecha_override:
+        description: 'Fecha ISO (YYYY-MM-DD) a rellenar; vacío = hoy en Madrid'
+        required: false
+        default: ''
+
+jobs:
+  tendencias:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
+
+      - name: Configure git identity
+        run: |
+          git config user.name "Tendencias Bot"
+          git config user.email "tendencias-bot@users.noreply.github.com"
+
+      - name: Compute today's date in Europe/Madrid
+        id: fecha
+        run: |
+          if [ -n "${{ github.event.inputs.fecha_override }}" ]; then
+            echo "iso=${{ github.event.inputs.fecha_override }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "iso=$(TZ='Europe/Madrid' date +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Generar tendencias y rellenar calendario
+        uses: anthropics/claude-code-action@beta
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          allowed_tools: "Bash,Read,Write,Edit,Glob,Grep,WebSearch,WebFetch"
+          timeout_minutes: "20"
+          direct_prompt: |
+            Eres el asistente de contenido de una página de fútbol en español.
+            La fecha de hoy (en Madrid) es: ${{ steps.fecha.outputs.iso }}
+
+            Tu tarea es rellenar los huecos B, C y D del calendario para HOY.
+
+            ## PASO 1 — Lee las instrucciones de la skill
+            Lee el archivo tendencias-mundial.md en la raíz del repo.
+            Ese documento define: cómo investigar tendencias, el formato de salida exacto,
+            la voz de marca y el esquema de objeto para el array DAYS del calendario.
+
+            ## PASO 2 — Investiga las tendencias de hoy
+            Busca qué está siendo viral en fútbol / Mundial 2026 en las últimas 24–48 h.
+            Usa WebSearch con queries como:
+            - "Mundial 2026 ${{ steps.fecha.outputs.iso }} trending noticias"
+            - "World Cup 2026 today trending viral"
+            - "fútbol viral hoy ${{ steps.fecha.outputs.iso }}"
+            - "Mundial 2026 gol polémica partido hoy"
+            Consulta también @433, @brfootball, @goal en búsquedas de Instagram/TikTok/X.
+            Prioriza: 1) partido/noticia del Mundial hoy, 2) debate activo, 3) evergreen con gancho.
+            Anota la señal concreta de tráfico de cada fuente (vistas, upvotes, trending).
+
+            ## PASO 3 — Genera los 3 objetos del calendario
+            Con la tendencia dominante, genera EXACTAMENTE 3 objetos con este esquema:
+              {t:'B',fmt:'...',hook:'...',src:'...',cap:'...',cta:'...',tool:'...',live:true,copy:true,mon:false}
+              {t:'C',fmt:'...',hook:'...',src:'...',cap:'...',cta:'...',tool:'...',live:true,copy:false,mon:false}
+              {t:'D',fmt:'...',hook:'...',src:'...',cap:'...',cta:'...',tool:'...',live:true,copy:false,mon:false}
+            Reglas del esquema (detalle completo en tendencias-mundial.md):
+            - B = Reactivo: lo más viral adaptado al español. copy:true.
+            - C = Carrusel/dato: dato o carrusel del tema caliente. copy:false.
+            - D = Meme/debate: ángulo irónico o polémico. copy:false.
+            - Si no hay tendencia clara, usa evergreen con gancho y avisa en el resumen.
+            - Voz: español apasionado, directo, con opinión. Sin tono de periódico.
+
+            ## PASO 4 — Abre el calendario y localiza el día de hoy
+            El archivo se llama: calendario_viral_mundial_2026_v6.html
+            Está en la raíz del repositorio.
+            Dentro hay un array JS llamado DAYS. Cada elemento tiene un campo iso (e.g. iso:'2026-06-15').
+            Localiza el objeto cuyo iso == '${{ steps.fecha.outputs.iso }}'.
+            Si no existe ese día en el calendario, imprime "No hay entrada para ${{ steps.fecha.outputs.iso }} en el calendario." y detente SIN hacer commit.
+
+            ## PASO 5 — Sustituye los huecos B, C, D
+            En el objeto del día encontrado, su posts array tiene 5 entradas: A, B, C, D, E.
+            Las entradas B, C y D tienen el campo blank:true. SOLO modifica esas tres.
+            Sustituye cada una por el objeto real que generaste en el Paso 3.
+            REGLAS ESTRICTAS:
+            - NO toques los objetos con t:'A' ni t:'E'. Jamás.
+            - Elimina blank:true y el campo slot del objeto sustituido (ya no aplican).
+            - Mantén el orden: A, B, C, D, E dentro del array posts.
+            - No modifiques ningún otro día del calendario.
+            - Asegúrate de que el JS sigue siendo válido (comas, llaves, paréntesis).
+
+            ## PASO 6 — Guarda y haz commit
+            Guarda el archivo con los cambios.
+            Verifica que el HTML sigue siendo válido ejecutando:
+              node --input-type=module <<'EOF'
+              import { readFileSync } from 'fs';
+              const html = readFileSync('calendario_viral_mundial_2026_v6.html', 'utf8');
+              const m = html.match(/const DAYS = (\[[\s\S]*?\]);/);
+              if (!m) throw new Error('No se encontró el array DAYS');
+              const days = eval(m[1]);
+              console.log('DAYS válido: ' + days.length + ' entradas');
+              EOF
+            Si la validación falla, revisa el archivo antes de hacer commit.
+            Si es válido, ejecuta:
+              git add calendario_viral_mundial_2026_v6.html
+              git commit -m "Tendencias ${{ steps.fecha.outputs.iso }}: huecos B/C/D rellenados"
+
+            ## PASO 7 — Imprime el resumen
+            Al final, imprime un resumen con este formato:
+
+            ─────────────────────────────────────────
+            RESUMEN DE TENDENCIAS — ${{ steps.fecha.outputs.iso }}
+            ─────────────────────────────────────────
+            📌 Tendencia dominante: [descripción breve]
+            📊 Señales detectadas:
+               · [Plataforma]: [señal concreta]
+               · [Plataforma]: [señal concreta]
+
+            🔴 B — Reactivo
+               Hook: [hook]
+               Formato: [fmt]
+               Herramienta: [tool]
+
+            🔵 C — Carrusel/dato
+               Hook: [hook]
+               Formato: [fmt]
+               Herramienta: [tool]
+
+            🟣 D — Meme/debate
+               Hook: [hook]
+               Formato: [fmt]
+               Herramienta: [tool]
+
+            ⚠️  Avisos: [ninguno / lista de advertencias]
+            ─────────────────────────────────────────
+
+      - name: Push commit
+        run: |
+          # Only push if there are new commits ahead of origin
+          LOCAL=$(git rev-parse HEAD)
+          REMOTE=$(git rev-parse origin/$(git branch --show-current) 2>/dev/null || echo "none")
+          if [ "$LOCAL" != "$REMOTE" ]; then
+            git push origin HEAD
+            echo "✅ Commit publicado correctamente."
+          else
+            echo "ℹ️  Sin cambios que publicar (día fuera del calendario o ya relleno)."
+          fi
