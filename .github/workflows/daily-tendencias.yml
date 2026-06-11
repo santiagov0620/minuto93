@@ -1,0 +1,39 @@
+name: Tendencias diarias — Mundial 2026
+
+on:
+  schedule:
+    # 06:00 UTC = 08:00 CEST (Europe/Madrid en verano, durante todo el Mundial)
+    - cron: '0 6 * * *'
+  workflow_dispatch:   # disparo manual desde la pestaña Actions de GitHub
+
+jobs:
+  fill-tendencias:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # necesario para hacer el push del commit
+
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar dependencias
+        run: pip install anthropic
+
+      - name: Generar tendencias y actualizar calendario
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GIT_AUTHOR_NAME: tendencias-bot
+          GIT_AUTHOR_EMAIL: tendencias-bot@users.noreply.github.com
+          GIT_COMMITTER_NAME: tendencias-bot
+          GIT_COMMITTER_EMAIL: tendencias-bot@users.noreply.github.com
+        run: python scripts/fill_tendencias.py
+
+      - name: Push del commit al repositorio
+        run: git push origin main
