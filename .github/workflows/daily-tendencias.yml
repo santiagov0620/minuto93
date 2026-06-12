@@ -1,0 +1,63 @@
+name: Tendencias Diarias 08:00 Madrid
+
+# ─────────────────────────────────────────────────────────────────
+# Corre todos los días a las 08:00 Europe/Madrid (CEST = UTC+2).
+# GitHub Actions usa UTC: 06:00 UTC = 08:00 CEST (jun-jul, período del Mundial).
+# ─────────────────────────────────────────────────────────────────
+
+on:
+  schedule:
+    - cron: '0 6 * * *'    # 08:00 Europe/Madrid (CEST, jun-jul)
+  workflow_dispatch:
+    inputs:
+      fecha:
+        description: 'Fecha a rellenar (YYYY-MM-DD). Vacío = hoy.'
+        required: false
+        default: ''
+
+jobs:
+  fill-tendencias:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write        # Necesario para hacer commit + push
+
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Instalar dependencias
+        run: pip install anthropic
+
+      - name: Rellenar huecos B/C/D
+        id: fill
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          FILL_DATE: ${{ inputs.fecha }}
+        run: python scripts/fill_tendencias.py
+
+      - name: Configurar identidad Git
+        run: |
+          git config user.name  "Tendencias Bot"
+          git config user.email "noreply@minuto93.com"
+
+      - name: Commit y push si hay cambios
+        run: |
+          DATE="${{ steps.fill.outputs.date }}"
+          if [ -z "$DATE" ]; then DATE=$(date -u +%Y-%m-%d); fi
+          git add calendario_viral_mundial_2026_v6.html
+          if git diff --cached --quiet; then
+            echo "ℹ️  Sin cambios (día ya rellenado o fecha fuera del calendario)."
+          else
+            git commit -m "Tendencias $DATE: huecos B/C/D rellenados"
+            git push origin main
+            echo "✅ Push a main completado."
+          fi
